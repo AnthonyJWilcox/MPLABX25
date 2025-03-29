@@ -151,7 +151,6 @@
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/button.c</itemPath>
-        <itemPath>../src/fram.c</itemPath>
         <itemPath>../src/global.c</itemPath>
         <itemPath>../src/gyro.c</itemPath>
         <itemPath>../src/init.c</itemPath>
@@ -159,8 +158,9 @@
         <itemPath>../src/motor.c</itemPath>
         <itemPath>../src/sensor.c</itemPath>
         <itemPath>../src/timer.c</itemPath>
+        <itemPath>../src/fram.c</itemPath>
       </logicalFolder>
-      <itemPath>../src/main.c</itemPath>
+      <itemPath>../src/Test Programs/hardware_test.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
