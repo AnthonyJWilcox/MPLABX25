@@ -8,13 +8,13 @@
 // local functions declared 
   static void print_record(void);
   static void init_record(void);
-  static void FR_write_enable(void);
-  static void FR_write_disable(void);
-  static void FR_command(uint32_t addr18, uint8_t cmd);
-  static void FR_block_write( uint32_t addr18,
+  static void fram_write_enable(void);
+  static void fram_write_disable(void);
+  static void fram_command(uint32_t addr18, uint8_t cmd);
+  static void fram_block_write( uint32_t addr18,
                     uint8_t * buffer,
                     uint8_t size);
-   static void FR_block_read ( uint32_t addr18,
+   static void fram_block_read ( uint32_t addr18,
                     uint8_t * buffer,
                     uint8_t size);
    
@@ -51,10 +51,10 @@ struct {
 }
 /****************************************************************************/
 /* Enable FRAM write mode */
-  static void FR_write_enable(void)
+  static void fram_write_enable(void)
 {
     uint8_t tx;
-    tx = FR_WREN;                   // Enable opcode
+    tx = fram_WREN;                   // Enable opcode
     FRAM_CS_Clear();                // Enable fram
     SPI2_Write(&tx,1);              // Sends WREN opcode
     while (SPI2_IsTransmitterBusy());          // wait for transfer complete
@@ -62,10 +62,10 @@ struct {
 }
 /****************************************************************************/
 /* Disable FRAM write mode */
-  static void FR_write_disable(void)
+  static void fram_write_disable(void)
 {
     uint8_t tx;
-    tx = FR_WRDI;                   // Disable opcode
+    tx = fram_WRDI;                   // Disable opcode
     FRAM_CS_Clear();                // Enable fram
     SPI2_Write(&tx,1);              // Sends WRDI opcode
     while (SPI2_IsTransmitterBusy());          // wait for transfer complete
@@ -73,7 +73,7 @@ struct {
 }
 /****************************************************************************/
 
-  static  void FR_command(uint32_t addr18, uint8_t cmd)
+  static  void fram_command(uint32_t addr18, uint8_t cmd)
 {
     uint8_t hi,mid,lo;
     uint8_t tx[4];
@@ -90,27 +90,27 @@ struct {
 }
 /*****************************************************************************/
 /* Write up to 'size' bytes to FRAM */
-  static void FR_block_write( uint32_t addr18,
+  static void fram_block_write( uint32_t addr18,
                     uint8_t * buffer,
                     uint8_t size)
 /* Write n bytes from buffer to SPI FRAM/FRAM */
 {
-    FR_write_enable();          // Set WREN
+    fram_write_enable();          // Set WREN
     FRAM_CS_Clear();            // re-enable fram            
- 	FR_command(addr18, FR_WRITE); // Write byte opcode
+ 	fram_command(addr18, fram_WRITE); // Write byte opcode
     SPI2_Write(buffer,size);     // write block  
     while (SPI2_IsTransmitterBusy());          // wait for transfer complete
     FRAM_CS_Set();                // Disable device
 }
 /*****************************************************************************/
 /* Read up to 'size' bytes from FRAM */
-  static void FR_block_read ( uint32_t addr18,
+  static void fram_block_read ( uint32_t addr18,
                     uint8_t * buffer,
                     uint8_t size)
 /* Read n bytes from SPI FRAM/FRAM to buffer */
 {
     FRAM_CS_Clear();		// enable device
-    FR_command(addr18, FR_READ);	// send read command opcode
+    fram_command(addr18, fram_READ);	// send read command opcode
     while (SPI2_IsTransmitterBusy());   // wait for transfer complete
     SPI2_Read(buffer, size);           // 
     FRAM_CS_Set();             // Disable device
@@ -125,14 +125,14 @@ struct {
   
     size = sizeof(dataq);
     init_record();
-    FR_block_write(mem_ptr,(uint8_t *) &dataq, size);
+    fram_block_write(mem_ptr,(uint8_t *) &dataq, size);
     mem_ptr += size;
     record_num ++;
      // now write the count to the reserved block in FRAM
-    FR_block_write( MAXMEM, (uint8_t *) &record_num, 2);
+    fram_block_write( MAXMEM, (uint8_t *) &record_num, 2);
     if ((mem_ptr + size) > MAXMEM) {   // FRAM1 full so stop!
         mem_ptr = 0;
-        FR_write_disable();
+        fram_write_disable();
     }
 }
             
@@ -147,12 +147,12 @@ void upload(void)
     size = sizeof(dataq);
     
 // read number of records from reserved memory area (top 16 bytes)
-    FR_block_read( MAXMEM,(uint8_t *) &record_num, 2);
+    fram_block_read( MAXMEM,(uint8_t *) &record_num, 2);
     printf("\r\nRecords: %d\r\n",record_num);
     print_header();
     for (i=0; i<record_num; i++) {
         // read the record structure
-        FR_block_read(mem_ptr,(uint8_t *) &dataq, size);
+        fram_block_read(mem_ptr,(uint8_t *) &dataq, size);
         print_record();
         // increment pointer to start of next record
         mem_ptr += size;

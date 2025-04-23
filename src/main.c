@@ -30,7 +30,7 @@
 #include "global.h"
 #include "init.h"
 #include "sensor.h"
-
+#include "controller.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -44,10 +44,13 @@ int main ( void )
     SYS_Initialize ( NULL );
     initialise_peripherals();
     flash=true;
+    fwd.desired_position = 0; //set controller to stationary
+    rot.desired_position = 0;
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
+        controller();
     }
 
     /* Execution should not come here during normal operation */
