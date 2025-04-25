@@ -60,8 +60,8 @@ void OCMP1_Initialize (void)
 
     OC1CON = 0x6;
 
-    OC1R = 2000;
-    OC1RS = 2000;
+    OC1R = 200;
+    OC1RS = 200;
 
 }
 

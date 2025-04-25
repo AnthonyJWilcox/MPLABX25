@@ -4,7 +4,7 @@
 
 
 project: MPLABX25
-creation_date: 2025-03-27T14:02:16.896Z[Europe/London]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
+creation_date: 2025-04-25T20:18:06.786+01:00[Europe/London]    # ISO 8601 format: https://www.w3.org/TR/NOTE-datetime
 operating_system: Windows 10
 mcc_mode: IDE            # [IDE|Standalone|Headless]
 mcc_version: v5.5.2
@@ -14,7 +14,7 @@ harmony_version: v1.5.5
 compiler: XC32 4.60
 
 modules:
-    - {name: "csp", version: "v3.21.0"}
+    - {name: "csp", version: "v3.22.2"}
 
 packs:
     - {name: "PIC32MK-MC_DFP", version: "1.11.151"}

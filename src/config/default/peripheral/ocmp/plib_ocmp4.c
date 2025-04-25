@@ -60,8 +60,8 @@ void OCMP4_Initialize (void)
 
     OC4CON = 0x6;
 
-    OC4R = 2000;
-    OC4RS = 2000;
+    OC4R = 200;
+    OC4RS = 200;
 
 }
 

@@ -3,19 +3,17 @@
 /******************************************************************************/
 // updated for YAMX2 25/08/22
 
-#define MAXDUTY 6000
+#define MAXDUTY 599
 #define MINDUTY 0
 
 #define BIASL 0       // This value is determined for EACH motor as
 #define BIASR 0       // an appropriate value to overcome stiction
 
 
-#define KPFWD 300	// proportional constant for forward controller
-#define KDFWD 200	// Derivative constant for forward controller
-#define KPROT 300	// proportional constant for rotational controller
-#define KDROT 200	// Derivative constant for rotational controller
-
-#define KPTRACK 0.005 // 
+#define KPFWD 0.3	// proportional constant for forward controller
+#define KDFWD 0.3	// Derivative constant for forward controller
+#define KPROT 0.3	// proportional constant for rotational controller
+#define KDROT 0.3	// Derivative constant for rotational controller
 
 void controller (void);
 void disable_motors (void);

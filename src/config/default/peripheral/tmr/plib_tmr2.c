@@ -74,7 +74,7 @@ void TMR2_Initialize(void)
     TMR2 = 0x0;
 
     /*Set period */
-    PR2 = 5999U;
+    PR2 = 599U;
 
 
 }

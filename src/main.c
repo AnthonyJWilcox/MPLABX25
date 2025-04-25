@@ -31,7 +31,7 @@
 #include "init.h"
 #include "sensor.h"
 #include "controller.h"
-
+#include "motor.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Main Entry Point
@@ -40,18 +40,31 @@
 
 int main ( void )
 {
+    uint8_t j = 0;
     /* Initialize all modules */
     SYS_Initialize ( NULL );
     initialise_peripherals();
+    initialise_variables();
     flash=true;
     fwd.desired_position = 0; //set controller to stationary
     rot.desired_position = 0;
+    POS1CNT = POS2CNT = 0;    // zero position counters
+    NSLEEP_Set();
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
-        controller();
-    }
+        if (tick) {
+            tick = false;
+            if (++j > 2) {
+                j=0;
+                fwd.desired_position += 100;
+                controller();
+                printf("Left:%d Right:%d\r\n", left.duty,
+                        right.duty);
+            }
+        }
+    }    
 
     /* Execution should not come here during normal operation */
 

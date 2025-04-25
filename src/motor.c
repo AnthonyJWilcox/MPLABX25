@@ -23,10 +23,9 @@ void enable_PWM_right (void)
     OCMP4_Enable ();   
 }
 // *****************************************************************************
-// duty is in range 0-6000, direction is 'FORWARD' or 'REVERSE'
+// duty is in range -599 to +599
 void set_PWM_duty_right (int16_t duty)
 {
-   // duty is pass here as a 
     if (duty <= 0)    // duty negative i.e. reverse
     {
         duty = -duty;
@@ -48,24 +47,22 @@ void enable_PWM_left (void)
 // *****************************************************************************
 void set_PWM_duty_left (int16_t duty)
 {
-    // direction swapped 29/07 due to rebuild of chassis and motor reversal
     if (duty <= 0) 
     {
         duty = -duty; 
-        OCMP1_CompareSecondaryValueSet(duty);
-        OCMP2_CompareSecondaryValueSet(0); 
+        OCMP1_CompareSecondaryValueSet(0);
+        OCMP2_CompareSecondaryValueSet(duty); 
     } 
     else 
     {
-        OCMP1_CompareSecondaryValueSet(0);
-        OCMP2_CompareSecondaryValueSet(duty);                
+        OCMP1_CompareSecondaryValueSet(duty);
+        OCMP2_CompareSecondaryValueSet(0);         
     }
 }
 // *****************************************************************************
 void halt (void)
 {
-	set_PWM_duty_left(0);
-	set_PWM_duty_right(0);
+    NSLEEP_Clear(); // turn motor driver off
 	while(true);
 }
 // *****************************************************************************

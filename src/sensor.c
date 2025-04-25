@@ -41,7 +41,6 @@ void calibrate_sensors (void)
     wait_for_right_button();                // wait for right button = GREEN
     CORETIMER_DelayMs(2000);            // delay after pressing GO
     LED_RIGHT_Clear();
-    POS1CNT = POS2CNT = 0;              // reset encoders
 }
 // *****************************************************************************
 void read_all_sensors (void)

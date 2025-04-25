@@ -14,9 +14,9 @@ static int16_t range_limit (int16_t duty, int16_t limit);
 
 void controller (void)
 {
-    left.pulse_count = POS1CNT;
-    right.pulse_count = POS2CNT;
-// update past offsets where n = sample number
+    left.pulse_count = POS2CNT;
+    right.pulse_count = POS1CNT;
+   // update past offsets where n = sample number
 	fwd.en2 = fwd.en1;			// offset n-2 = offset n-1
 	fwd.en1 = fwd.en0;			// offset n-1 = offset n
 	rot.en2 = rot.en1;			// offset n-2 = offset n-1
@@ -37,11 +37,9 @@ void controller (void)
                (rot.en0 - 2*rot.en1 + rot.en2) * KDROT); 
     
 	// calculate the new duty - this is a signed value,
-	// rather than direction and unsigned value
-    // also rot correction change of sign cf. minimouse
-	left.duty = left.duty + (uint16_t) (fwd.correction + rot.correction );
-	right.duty = right.duty + (uint16_t)(fwd.correction - rot.correction);
-    
+	left.duty = left.duty + ((uint16_t) (fwd.correction - rot.correction ));
+	right.duty = right.duty + ((uint16_t) (fwd.correction + rot.correction));
+
     left.duty = range_limit(left.duty, MAXDUTY);
     right.duty = range_limit(right.duty, MAXDUTY);
 
