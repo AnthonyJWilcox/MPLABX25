@@ -40,7 +40,6 @@
 
 int main ( void )
 {
-    uint8_t j = 0;
     /* Initialize all modules */
     SYS_Initialize ( NULL );
     initialise_peripherals();
@@ -56,13 +55,8 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            if (++j > 2) {
-                j=0;
-                fwd.desired_position += 100;
-                controller();
-                printf("Left:%d Right:%d\r\n", left.duty,
-                        right.duty);
-            }
+            fwd.desired_position += 100;
+            controller();
         }
     }    
 
