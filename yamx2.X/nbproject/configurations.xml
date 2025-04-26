@@ -66,6 +66,7 @@
       </logicalFolder>
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.h</itemPath>
+        <itemPath>../src/profiler.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/fram.h</itemPath>
@@ -154,6 +155,7 @@
       </logicalFolder>
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.c</itemPath>
+        <itemPath>../src/profiler.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/button.c</itemPath>

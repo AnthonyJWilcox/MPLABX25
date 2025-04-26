@@ -4,7 +4,6 @@
 /******************************************************************************/
 #include "definitions.h"
 #include "global.h"
-#include "moves.h"
 #include "profiler.h"
 #include "controller.h"
 #include "sensor.h"
@@ -76,7 +75,7 @@ void forward_profiler (void)
 			case ACC: 			
 				if (fwd.required_dec > fwd.set_acc) {
                     if (extend_d2go()) {
-                        fwd.d2go += CELL;
+                        fwd.d2go += PPCELL;
                     } else {
                         fwd.target_speed = fwd.end_speed; //target=endpoint
                         state = DEC;
@@ -152,7 +151,7 @@ void rotational_profiler(void)
         rot.done = true;
         rot.current_speed = 0;
         rot.d2go = 0; // reset distance to exactly zero
-        rot.offset = trackinoffset();
+        rot.offset = tracking_offset();
         //rot.desired_position -= rotational_correction() ; // tracking offset
     }
     rot.desired_position += (rot.current_speed * rot.direction) 
@@ -160,25 +159,25 @@ void rotational_profiler(void)
 } 
 
 /******************************************************************************/
-float trackinoffset (void)
+float tracking_offset (void)
 {
     float offset = 0;
     if (wall.left) {
         // current > reference needs CW rotate i.e. offset must be negative
         // so subtract current from reference
-        if ((sensor_current[L75] > sensor_reference[L75]+DEADBAND) || 
-                (sensor_current[L75] < sensor_reference[L75]-DEADBAND))
+        if ((sensor_current[L60] > sensor_reference[L60]+DEADBAND) || 
+                (sensor_current[L60] < sensor_reference[L60]-DEADBAND))
         {
-            offset = (float)(sensor_reference[L75] - sensor_current[L75]);    
+            offset = (float)(sensor_reference[L60] - sensor_current[L60]);    
         }  
     } else {
         if (wall.right) {
         // current > reference needs ACW rotate i.e. offset must be positive
         // so subtract reference from current
-            if ((sensor_current[R75] > sensor_reference[R75]+DEADBAND) || 
-                    (sensor_current[R75] < sensor_reference[R75]-DEADBAND))
+            if ((sensor_current[R60] > sensor_reference[R60]+DEADBAND) || 
+                    (sensor_current[R60] < sensor_reference[R60]-DEADBAND))
             {
-                offset = (float)(sensor_current[R75] - sensor_reference[R75]);    
+                offset = (float)(sensor_current[R60] - sensor_reference[R60]);    
             } 
         }
     }

@@ -28,6 +28,7 @@ extern volatile struct {
     float current_speed,required_dec,set_acc;
     float current_position;
     float desired_position;
+    float offset;
     int8_t direction, done;
 } fwd,rot;
 
@@ -49,5 +50,6 @@ extern volatile struct {
 	int16_t duty;
 } left,right;
 
-
+extern const uint32_t PPCELL;
+extern const uint16_t PPMM; 
 /****************************************************************************/
