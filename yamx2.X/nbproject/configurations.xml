@@ -67,6 +67,7 @@
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.h</itemPath>
         <itemPath>../src/fwdProfiler.h</itemPath>
+        <itemPath>../src/moves.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/fram.h</itemPath>
@@ -156,6 +157,7 @@
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.c</itemPath>
         <itemPath>../src/fwdProfiler.c</itemPath>
+        <itemPath>../src/moves.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/button.c</itemPath>
