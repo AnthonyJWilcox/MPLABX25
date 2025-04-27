@@ -66,19 +66,19 @@
       </logicalFolder>
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.h</itemPath>
-        <itemPath>../src/profiler.h</itemPath>
+        <itemPath>../src/fwdProfiler.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/fram.h</itemPath>
-        <itemPath>../src/global.h</itemPath>
         <itemPath>../src/gyro.h</itemPath>
         <itemPath>../src/init.h</itemPath>
         <itemPath>../src/isr.h</itemPath>
         <itemPath>../src/motor.h</itemPath>
         <itemPath>../src/sensor.h</itemPath>
         <itemPath>../src/timer.h</itemPath>
+        <itemPath>../src/button.h</itemPath>
       </logicalFolder>
-      <itemPath>../src/button.h</itemPath>
+      <itemPath>../src/global.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -155,7 +155,7 @@
       </logicalFolder>
       <logicalFolder name="f2" displayName="control" projectFiles="true">
         <itemPath>../src/controller.c</itemPath>
-        <itemPath>../src/profiler.c</itemPath>
+        <itemPath>../src/fwdProfiler.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/button.c</itemPath>
