@@ -31,14 +31,15 @@ void controller (void)
 	rot.en0 = rot.desired_position - rot.current_position;
 
 	// calculate forward and rotational correction components
-	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
+	fwd.duty = ((fwd.en0 - fwd.en1)* KPFWD +
                (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD);
-	rot.correction = ((rot.en0 - rot.en1)* KPROT +
+	rot.duty = ((rot.en0 - rot.en1)* KPROT +
                (rot.en0 - 2*rot.en1 + rot.en2) * KDROT); 
     
-	// calculate the new duty - this is a signed value,
-	left.duty = left.duty + ((uint16_t) (fwd.correction - rot.correction ));
-	right.duty = right.duty + ((uint16_t) (fwd.correction + rot.correction));
+	// calculate the new duty - this is a signed value
+    // the discrete form requires the error to be added to the previous duty
+	left.duty = left.duty + ((uint16_t) (fwd.duty - rot.duty ));
+	right.duty = right.duty + ((uint16_t) (fwd.duty + rot.duty));
 
     left.duty = range_limit(left.duty, MAXDUTY);
     right.duty = range_limit(right.duty, MAXDUTY);

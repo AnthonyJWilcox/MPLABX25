@@ -10,10 +10,10 @@
 #define BIASR 0       // an appropriate value to overcome stiction
 
 
-#define KPFWD 0.3	// proportional constant for forward controller
-#define KDFWD 0.3	// Derivative constant for forward controller
-#define KPROT 0.3	// proportional constant for rotational controller
-#define KDROT 0.3	// Derivative constant for rotational controller
+#define KPFWD 1	// proportional constant for forward controller
+#define KDFWD 1	// Derivative constant for forward controller
+#define KPROT 1	// proportional constant for rotational controller
+#define KDROT 1	// Derivative constant for rotational controller
 
 void controller (void);
 void disable_motors (void);

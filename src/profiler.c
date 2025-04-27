@@ -33,7 +33,7 @@ void set_forward_profile (float distance, int8_t dir, float acc,
     fwd.en0 = 0;
     fwd.en1 = 0;
     fwd.en2 = 0;
-    fwd.correction = 0;
+    fwd.duty = 0;
 }
 
 /******************************************************************************/
@@ -56,7 +56,7 @@ void set_rotational_profile (float distance, int8_t dir,
     rot.en0 = 0;
     rot.en1 = 0;
     rot.en2 = 0;
-    rot.correction = 0;
+    rot.duty = 0;
 }
 /******************************************************************************/
 void forward_profiler (void)
@@ -75,7 +75,7 @@ void forward_profiler (void)
 			case ACC: 			
 				if (fwd.required_dec > fwd.set_acc) {
                     if (extend_d2go()) {
-                        fwd.d2go += PPCELL;
+                        fwd.d2go += PulsesPerCell;
                     } else {
                         fwd.target_speed = fwd.end_speed; //target=endpoint
                         state = DEC;
