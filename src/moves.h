@@ -21,5 +21,5 @@ const uint16_t PulsesPerMM = 714;
 const uint16_t MOUSE_OFFSET = 31416; 
 
 uint16_t execute_move (void);
-uint16_t translate (float count, int8_t dir, float acc,
+uint16_t move_forward (float count, int8_t dir, float acc,
                          float maxspd, float endspd);

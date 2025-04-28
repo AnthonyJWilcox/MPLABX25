@@ -17,7 +17,7 @@
 /******************************************************************************/
 static uint8_t extend_d2go (void);
 /******************************************************************************/
-void set_forward_profile (float distance, int8_t dir, float acc,
+void init_forward_profile (float distance, int8_t dir, float acc,
                      float maxspeed, float endspeed)
 {
 // set move parameters
@@ -29,19 +29,14 @@ void set_forward_profile (float distance, int8_t dir, float acc,
 	fwd.set_acc = acc;                  //
 	fwd.done = false;                   // enable move
     fwd.direction = dir;
-    fwd.en0 = 0;
-    fwd.en1 = 0;
-    fwd.en2 = 0;
-    fwd.duty = 0;
+
 }
 /******************************************************************************/
 void forward_profiler (void)
 {
-	static int8_t state = 0;
 	enum {ACC,DEC};
-	
-	// decide state based on odometry
-	// do fsm if distance to go is positive	
+	static int8_t state = ACC;
+
 	if (fwd.d2go > 0) {
 		// calculate required deceleration to endpoint
 		fwd.required_dec = (fwd.current_speed * fwd.current_speed -

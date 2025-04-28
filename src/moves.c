@@ -22,12 +22,13 @@ uint16_t execute_move (void)
 
 /******************************************************************************/
 
-uint8_t translate (float count, int8_t dir, float acc,
+uint8_t move_forward (float count, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;
         switch (state) {
-                case 0: set_forward_profile(count,dir,acc,maxspd,endspd);
+                case 0: init_forward_profile(count,dir,acc,maxspd,endspd);
+                        init_controller();
                         state = 1;              // ....
                         break;                  // ....
                 case 1: execute_move();         // do move again

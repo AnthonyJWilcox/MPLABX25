@@ -8,4 +8,4 @@
 #define ANTICLOCKWISE 1
 
 void forward_profiler(void);
-void set_forward_profile (float, int8_t, float, float, float);
+void init_forward_profile (float, int8_t, float, float, float);
