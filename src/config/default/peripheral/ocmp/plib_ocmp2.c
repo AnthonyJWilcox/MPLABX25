@@ -60,8 +60,8 @@ void OCMP2_Initialize (void)
 
     OC2CON = 0x6;
 
-    OC2R = 2000;
-    OC2RS = 2000;
+    OC2R = 200;
+    OC2RS = 200;
 
 }
 

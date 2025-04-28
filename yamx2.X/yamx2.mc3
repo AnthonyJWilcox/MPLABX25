@@ -4641,7 +4641,7 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="core" name="!@#harmonyUserData"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;UserData&gt;
   &lt;UserData dnOrder=&quot;0&quot;&gt;
-    &lt;GraphSettings canvasHeight=&quot;485&quot; canvasWidth=&quot;478&quot; dnOrder=&quot;0&quot;/&gt;
+    &lt;GraphSettings canvasHeight=&quot;484&quot; canvasWidth=&quot;480&quot; dnOrder=&quot;0&quot;/&gt;
     &lt;PowerProfiles dnOrder=&quot;1&quot;&gt;
       &lt;Profile dnOrder=&quot;0&quot; id=&quot;profile0&quot; name=&quot;Main&quot;/&gt;
     &lt;/PowerProfiles&gt;
@@ -4650,19 +4650,19 @@
         &lt;ElementPosition dnOrder=&quot;0&quot; id=&quot;adchs&quot; x=&quot;337&quot; y=&quot;59&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;1&quot; id=&quot;core&quot; x=&quot;22&quot; y=&quot;20&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;2&quot; id=&quot;core_timer&quot; x=&quot;17&quot; y=&quot;64&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;3&quot; id=&quot;dfp&quot; x=&quot;120&quot; y=&quot;20&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;3&quot; id=&quot;dfp&quot; x=&quot;121&quot; y=&quot;20&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;4&quot; id=&quot;i2c2&quot; x=&quot;20&quot; y=&quot;350&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;5&quot; id=&quot;ocmp1&quot; x=&quot;341&quot; y=&quot;264&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;6&quot; id=&quot;ocmp2&quot; x=&quot;339&quot; y=&quot;309&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;7&quot; id=&quot;ocmp3&quot; x=&quot;343&quot; y=&quot;351&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;8&quot; id=&quot;ocmp4&quot; x=&quot;341&quot; y=&quot;397&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;9&quot; id=&quot;qei1&quot; x=&quot;338&quot; y=&quot;126&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;5&quot; id=&quot;ocmp1&quot; x=&quot;343&quot; y=&quot;266&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;6&quot; id=&quot;ocmp2&quot; x=&quot;341&quot; y=&quot;312&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;7&quot; id=&quot;ocmp3&quot; x=&quot;341&quot; y=&quot;357&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;8&quot; id=&quot;ocmp4&quot; x=&quot;342&quot; y=&quot;396&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;9&quot; id=&quot;qei1&quot; x=&quot;341&quot; y=&quot;126&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;10&quot; id=&quot;qei2&quot; x=&quot;338&quot; y=&quot;193&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;11&quot; id=&quot;spi2&quot; x=&quot;20&quot; y=&quot;278&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;12&quot; id=&quot;stdio&quot; x=&quot;165&quot; y=&quot;414&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;13&quot; id=&quot;tmr2&quot; x=&quot;19&quot; y=&quot;206&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;13&quot; id=&quot;tmr2&quot; x=&quot;20&quot; y=&quot;207&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;14&quot; id=&quot;tmr4&quot; x=&quot;19&quot; y=&quot;137&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;15&quot; id=&quot;uart1&quot; x=&quot;20&quot; y=&quot;421&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;15&quot; id=&quot;uart1&quot; x=&quot;12&quot; y=&quot;424&quot;/&gt;
       &lt;/ElementPositions&gt;
     &lt;/ComponentGraph&gt;
   &lt;/UserData&gt;
@@ -4740,6 +4740,17 @@
 </value>
       </entry>
       <entry>
+         <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="core" name="BSP_PIN_13_DIR"/>
+         <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;core&gt;
+  &lt;core dnOrder=&quot;0&quot; id=&quot;BSP_PIN_13_DIR&quot;&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;&quot;/&gt;
+    &lt;/Values&gt;
+  &lt;/core&gt;
+&lt;/core&gt;
+</value>
+      </entry>
+      <entry>
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="core" name="BSP_PIN_13_FUNCTION_NAME"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;core&gt;
   &lt;core dnOrder=&quot;0&quot; id=&quot;BSP_PIN_13_FUNCTION_NAME&quot;&gt;
@@ -4756,6 +4767,17 @@
   &lt;core dnOrder=&quot;0&quot; id=&quot;BSP_PIN_13_FUNCTION_TYPE&quot;&gt;
     &lt;Values dnOrder=&quot;0&quot;&gt;
       &lt;User dnOrder=&quot;0&quot; value=&quot;GPIO&quot;/&gt;
+    &lt;/Values&gt;
+  &lt;/core&gt;
+&lt;/core&gt;
+</value>
+      </entry>
+      <entry>
+         <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="core" name="BSP_PIN_13_LAT"/>
+         <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;core&gt;
+  &lt;core dnOrder=&quot;0&quot; id=&quot;BSP_PIN_13_LAT&quot;&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;&quot;/&gt;
     &lt;/Values&gt;
   &lt;/core&gt;
 &lt;/core&gt;
@@ -6747,7 +6769,8 @@
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;core&gt;
   &lt;core dnOrder=&quot;0&quot; id=&quot;SYS_PORT_A_LAT&quot;&gt;
     &lt;Values dnOrder=&quot;0&quot;&gt;
-      &lt;User dnOrder=&quot;0&quot; value=&quot;1&quot;/&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;core&quot; value=&quot;0&quot;/&gt;
+      &lt;User dnOrder=&quot;1&quot; value=&quot;1&quot;/&gt;
     &lt;/Values&gt;
   &lt;/core&gt;
 &lt;/core&gt;
@@ -6758,7 +6781,8 @@
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;core&gt;
   &lt;core dnOrder=&quot;0&quot; id=&quot;SYS_PORT_A_TRIS&quot;&gt;
     &lt;Values dnOrder=&quot;0&quot;&gt;
-      &lt;User dnOrder=&quot;0&quot; value=&quot;16385&quot;/&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;core&quot; value=&quot;16384&quot;/&gt;
+      &lt;User dnOrder=&quot;1&quot; value=&quot;16385&quot;/&gt;
     &lt;/Values&gt;
   &lt;/core&gt;
 &lt;/core&gt;
@@ -8384,7 +8408,9 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="ocmp1" name="OCMP_OCxR"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;ocmp1&gt;
   &lt;ocmp1 dnOrder=&quot;0&quot; id=&quot;OCMP_OCxR&quot;&gt;
-    &lt;Values dnOrder=&quot;0&quot;/&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;200&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/ocmp1&gt;
 &lt;/ocmp1&gt;
 </value>
@@ -8536,7 +8562,9 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="ocmp2" name="OCMP_OCxR"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;ocmp2&gt;
   &lt;ocmp2 dnOrder=&quot;0&quot; id=&quot;OCMP_OCxR&quot;&gt;
-    &lt;Values dnOrder=&quot;0&quot;/&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;200&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/ocmp2&gt;
 &lt;/ocmp2&gt;
 </value>
@@ -8688,7 +8716,9 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="ocmp3" name="OCMP_OCxR"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;ocmp3&gt;
   &lt;ocmp3 dnOrder=&quot;0&quot; id=&quot;OCMP_OCxR&quot;&gt;
-    &lt;Values dnOrder=&quot;0&quot;/&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;200&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/ocmp3&gt;
 &lt;/ocmp3&gt;
 </value>
@@ -8840,7 +8870,9 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="ocmp4" name="OCMP_OCxR"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;ocmp4&gt;
   &lt;ocmp4 dnOrder=&quot;0&quot; id=&quot;OCMP_OCxR&quot;&gt;
-    &lt;Values dnOrder=&quot;0&quot;/&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;200&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/ocmp4&gt;
 &lt;/ocmp4&gt;
 </value>
@@ -8957,7 +8989,9 @@
          <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="qei1" name="QEI1CON__CNTPOL"/>
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;qei1&gt;
   &lt;qei1 dnOrder=&quot;0&quot; id=&quot;QEI1CON__CNTPOL&quot;&gt;
-    &lt;Values dnOrder=&quot;0&quot;/&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;1&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/qei1&gt;
 &lt;/qei1&gt;
 </value>
@@ -9201,6 +9235,17 @@
          <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;qei1&gt;
   &lt;qei1 dnOrder=&quot;0&quot; id=&quot;QEI_INSTANCE_NUM&quot;&gt;
     &lt;Values dnOrder=&quot;0&quot;/&gt;
+  &lt;/qei1&gt;
+&lt;/qei1&gt;
+</value>
+      </entry>
+      <entry>
+         <key class="com.microchip.mcc.core.tokenManager.CustomKey" moduleName="qei1" name="QEI_QEICON"/>
+         <value>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;qei1&gt;
+  &lt;qei1 dnOrder=&quot;0&quot; id=&quot;QEI_QEICON&quot;&gt;
+    &lt;Values dnOrder=&quot;0&quot;&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;qei1&quot; value=&quot;8&quot;/&gt;
+    &lt;/Values&gt;
   &lt;/qei1&gt;
 &lt;/qei1&gt;
 </value>
@@ -10159,7 +10204,7 @@
       &lt;/Long&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;5999&quot;/&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;599&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -10247,7 +10292,7 @@
       &lt;/Float&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;User dnOrder=&quot;0&quot; value=&quot;100.0&quot;/&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;10.0&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -11136,11 +11181,11 @@
    <generatedFileHashHistoryMap class="java.util.TreeMap">
       <entry>
          <file>..\src\config\default\definitions.h</file>
-         <hash>4218863a5c517263b67fd5b44d3610881a471c2b8f12aeda4f4b9a7afd233b5c</hash>
+         <hash>d9c8343141ab9674dd3423044988159523f6ae7ba3cf7f2e965018e8cb0d1604</hash>
       </entry>
       <entry>
          <file>..\src\config\default\device.h</file>
-         <hash>10ec93c43a7b158a129ae05bd8f4a59ff5bcf3d0f3f062fdd64c374bc2d42099</hash>
+         <hash>4d4341a6f9628cea0bf73f980b639f7cb81089e55a60ad7e434be2a71e477442</hash>
       </entry>
       <entry>
          <file>..\src\config\default\exceptions.c</file>
@@ -11148,15 +11193,15 @@
       </entry>
       <entry>
          <file>..\src\config\default\initialization.c</file>
-         <hash>edb0455bd534cca4a78414322156c2ffe3c53c6b17b87a661077da2aa77cc133</hash>
+         <hash>f3b2d38cb242735c2da731a22c338f6969cd73c234138c42a76d65581206c74b</hash>
       </entry>
       <entry>
          <file>..\src\config\default\interrupts.c</file>
-         <hash>f607872e0e2c4c263eb8bfb7c750e2dff432fe0bba5fe9de8761e6142d920405</hash>
+         <hash>e7388b23f5059ebc8208a9b9692f0c33a9744c0f92bff36e76911f9a8a127564</hash>
       </entry>
       <entry>
          <file>..\src\config\default\interrupts.h</file>
-         <hash>b900d054e3728fd57aec62970abe4484a850dd651b6527b21b66db7e5f793e11</hash>
+         <hash>f29cfff6af24445155229cf545ecbedb2ff302f18b9dc6eb5690c17c1b33c05a</hash>
       </entry>
       <entry>
          <file>..\src\config\default\p32MK0512MCJ064.ld</file>
@@ -11228,7 +11273,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp1.c</file>
-         <hash>b54f8efeeaebd50b95fdef6d4f3719bb390c6f6888a9744b0a67296247bfdd3d</hash>
+         <hash>ebfa67cf245aa9f75b1057ec9a655ee376c8551ecfe6204c6dd1ff7f0d8c994f</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp1.h</file>
@@ -11236,7 +11281,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp2.c</file>
-         <hash>bf9a3f69c300c997fd7f6b3090d64037e3d2bee0f8934eef5a8643cf0eb419d2</hash>
+         <hash>af1386804fdb8c94044b49c50e1c61a7e819a0ab481eba13ea5dd13e803f5cf6</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp2.h</file>
@@ -11244,7 +11289,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp3.c</file>
-         <hash>958069c9047f10c78033430ce820e043fd04e8dbfbcb7abafadd8fb9ddf86135</hash>
+         <hash>ef27ecefca9e0c4894df5a38ca3e2d48c54b2889283d8de3f59ed37cf304ce87</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp3.h</file>
@@ -11252,7 +11297,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp4.c</file>
-         <hash>5620403f98c7ef232174e36738f7c79130141d2c68669b9da0fcc6a47652dc17</hash>
+         <hash>11e27cef271722f0381f2b90758c67748f7152ad6dc08144cb47170fc5b72555</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\ocmp\plib_ocmp4.h</file>
@@ -11264,7 +11309,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\qei\plib_qei1.c</file>
-         <hash>b64aaa9ff434b509b8c75b6d783d027b83cc9d975b1d70c44f7b1ecd4345cca4</hash>
+         <hash>e3347627d1756ff0906edb497dde16d7a62e702f4322d071a6798863cf7989dd</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\qei\plib_qei1.h</file>
@@ -11296,7 +11341,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.c</file>
-         <hash>6757e5fa8980510c543e2871d5c39c44e3438be117f7677b010052b2d11d95b4</hash>
+         <hash>8824c5705ece8ec8eec31befc8061ed5ebeb50f7c6f90c5d586f5e695fb65d6e</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.h</file>

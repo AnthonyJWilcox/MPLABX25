@@ -55,12 +55,12 @@ void QEI1_Initialize (void)
     /* QEI1CON register  */
     /*  CCM    = 0 */
     /*  GATEN  = 0 */
-    /*  CNTPOL = 0 */
+    /*  CNTPOL = 1 */
     /*  INTDIV = 0 */
     /*  IMV    = 0  */
     /*  PIMOD  = 0  */
     /*  QEISIDL = 0 */
-    QEI1CON = 0x0;
+    QEI1CON = 0x8;
 
     /* QEI1IOC register  */
     /*  QEAPOL    = 0 */
