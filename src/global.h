@@ -19,6 +19,9 @@ enum {L0,L60,L90,R90,R60,R0};
 enum {LEFT,RIGHT};
 
 extern uint16_t recordsize, memptr, memptrlimit, recordnum;
+extern const uint32_t PulsesPerCell;
+extern const uint16_t PulsesPerMM;
+extern const uint16_t MOUSE_OFFSET; 
 
 extern struct {
 	float  en2,en1,en0;
@@ -50,6 +53,5 @@ extern struct {
 	int16_t duty;
 } left,right;
 
-extern const uint32_t PulsesPerCell;
-extern const uint16_t PulsesPerMM; 
+
 /****************************************************************************/

@@ -32,6 +32,8 @@
 #include "sensor.h"
 #include "controller.h"
 #include "motor.h"
+#include "moves.h"
+#include "fwdProfiler.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Main Entry Point
@@ -55,8 +57,9 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            fwd.desired_position += 100;
-            controller();
+            translate(PulsesPerCell, FORWARD, 0.1, 100, 0);
+            if (fwd.done)
+                while(true);
         }
     }    
 

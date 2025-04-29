@@ -13,13 +13,6 @@
  * PPCELL = 180 * PPMM = 128594
 */
 
-const uint32_t PulsesPerCell = 128594;
-const uint16_t PulsesPerMM = 714; 
-  
-// mouse backed up to wall gives 44mm from cell centre
-// at 714 pulses/mm ==> 31416
-const uint16_t MOUSE_OFFSET = 31416; 
-
 uint16_t execute_move (void);
 uint16_t translate (float count, int8_t dir, float acc,
                          float maxspd, float endspd);

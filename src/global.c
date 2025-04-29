@@ -19,9 +19,12 @@ uint16_t sensor_reference[6], sensor_current[6], ahead[2];
  * CELL = 180mm
  * PPCELL = 180 * PPMM = 128594
 */
-
 const uint32_t PulsesPerCell = 128594;
 const uint16_t PulsesPerMM = 714; 
+  
+// mouse backed up to wall gives 44mm from cell centre
+// at 714 pulses/mm ==> 31416
+const uint16_t MOUSE_OFFSET = 31416; 
  
 struct {
     float  en2,en1,en0;
