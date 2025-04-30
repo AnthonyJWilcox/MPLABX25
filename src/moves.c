@@ -13,7 +13,7 @@ off the motors and interrupts, turns OFF the GREEN LED and enters an infinite
 loop. LEDs are initialised in case this has not been done previously.
 *****************************************************************************/
 
-uint8_t translate (float count, int8_t dir, float acc,
+uint8_t move_forward (float count, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;

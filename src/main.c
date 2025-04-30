@@ -47,8 +47,6 @@ int main ( void )
     initialise_peripherals();
     initialise_variables();
     flash=true;
-    fwd.desired_position = 0; //set controller to stationary
-    rot.desired_position = 0;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
     while ( true )
@@ -57,7 +55,7 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            translate(PulsesPerCell, FORWARD, 0.1, 100, 0);
+            move_forward(PulsesPerCell, FORWARD, 0.1, 100, 0);
             if (fwd.done)
                 while(true);
         }
