@@ -55,7 +55,7 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            move_forward(PulsesPerCell, FORWARD, 0.1, 100, 0);
+            move_forward(PulsesPerCell*2, FORWARD, 1, 250, 0);
             if (fwd.done)
                 while(true);
         }

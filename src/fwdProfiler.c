@@ -81,7 +81,7 @@ void forward_profiler (void)
 			fwd.done = true;
             state = ACC;
 		}
-		fwd.desired_position += (fwd.current_speed * fwd.direction);		
+        fwd.desired_position += (fwd.current_speed * fwd.direction);
 	}		
 }
 /*****************************************************************************/
