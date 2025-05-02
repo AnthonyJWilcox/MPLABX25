@@ -74,20 +74,16 @@ void forward_profiler (void)
 				}
 			break;
 		}
-//		fwd.d2go -= fwd.current_speed;
-//		if (fwd.d2go < 0) {
- //           fwd.d2go = 0;
-//			fwd.current_speed = fwd.end_speed;
-//			fwd.done = true;
-//            state = ACC;
-//		}
         if (fwd.d2go > fwd.current_speed){
             fwd.d2go -= fwd.current_speed;
             fwd.desired_position += (fwd.current_speed * fwd.direction);
         } else {
+            // reached endpoint
+            printf("%f",fwd.d2go);
             fwd.d2go = 0;
             fwd.current_speed = fwd.end_speed; // for next profile call
             fwd.done = true;
+            state = ACC;
         }
 	}		
 }
