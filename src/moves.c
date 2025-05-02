@@ -13,7 +13,7 @@ off the motors and interrupts, turns OFF the GREEN LED and enters an infinite
 loop. LEDs are initialised in case this has not been done previously.
 *****************************************************************************/
 
-uint8_t FwdMove (float distance, int8_t dir, float acc,
+void FwdMove (float distance, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;
@@ -26,14 +26,13 @@ static uint8_t state=0;
                         break;                  // ....
                 case 1: /* Call profiler and controller every dt */
                         FwdProfiler();
-                        if (fwd.done == false)
-                            FwdRotController();
                         if (fwd.done == true) {
-                            state = 0;
+                            state = 0; // profile complete so reset state
+                        } else {
+                            FwdRotController();                            
                         }
                         break;
         }
-        return (fwd.done);
 }
 
 /******************************************************************************/

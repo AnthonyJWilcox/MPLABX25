@@ -13,6 +13,5 @@
  * PPCELL = 180 * PPMM = 128594
 */
 
-uint16_t execute_move (void);
-uint16_t FwdMove (float count, int8_t dir, float acc,
+void FwdMove (float count, int8_t dir, float acc,
                          float maxspd, float endspd);
