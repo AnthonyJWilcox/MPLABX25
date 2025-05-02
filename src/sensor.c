@@ -161,7 +161,7 @@ float  read_VBATT (void)
     fval = ((fval*(12.2/2.2)*3.3 ) / 4096)+0.35; //0.35 for the Schottkey diode
     if (fval < (LIPO_CELLS * MIN_LIPO_VOLTAGE)) {
         printf("Low Battery: %.2f",fval);
-        halt(); /// LOW BATTERY
+        Halt(); /// LOW BATTERY
     }
     return fval;
 }

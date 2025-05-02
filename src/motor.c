@@ -60,7 +60,7 @@ void set_PWM_duty_left (int16_t duty)
     }
 }
 // *****************************************************************************
-void halt (void)
+void Halt (void)
 {
     NSLEEP_Clear(); // turn motor driver off
 	while(true);

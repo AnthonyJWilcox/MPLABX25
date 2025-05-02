@@ -7,7 +7,7 @@
 #include "sensor.h"
 #include "gyro.h"
 // *****************************************************************************
-void initialise_variables (void)
+void InitVars (void)
 {
     //initialise global variables for controller and profiler
     fwd.en2 = fwd.en1 = fwd.en0 = 0;
@@ -31,7 +31,7 @@ void initialise_variables (void)
 
 
 // *****************************************************************************
-void initialise_peripherals (void)
+void InitPrphls (void)
 {
     float battery;
     battery = read_VBATT();  // read battery and halt if low voltage

@@ -44,8 +44,8 @@ int main ( void )
 {
     /* Initialize all modules */
     SYS_Initialize ( NULL );
-    initialise_peripherals();
-    initialise_variables();
+    InitPrphls();
+    InitVars();
     flash=true;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
@@ -56,8 +56,12 @@ int main ( void )
         if (tick) {
             tick = false;
             FwdMove(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            if (fwd.done)
+            if (fwd.done) {
+                InitVars();
+                InitPrphls();
+                Halt();
                 while(true);
+            }
         }
     }    
 

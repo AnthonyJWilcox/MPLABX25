@@ -19,15 +19,16 @@ uint8_t FwdMove (float distance, int8_t dir, float acc,
 static uint8_t state=0;
         switch (state) {
                 case 0: // reset profiler and controller variables
-                        initialise_variables();
+                        InitVars();
                         // initialise profile
                         FwdInit(distance,dir,acc,maxspd,endspd);
                         state = 1;              // ....
                         break;                  // ....
                 case 1: /* Call profiler and controller every dt */
                         FwdProfiler();
-                        FwdRotController();
-                        if (fwd.done) {
+                        if (fwd.done == false)
+                            FwdRotController();
+                        if (fwd.done == true) {
                             state = 0;
                         }
                         break;
