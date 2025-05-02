@@ -79,7 +79,6 @@ void forward_profiler (void)
             fwd.desired_position += (fwd.current_speed * fwd.direction);
         } else {
             // reached endpoint
-            printf("%f",fwd.d2go);
             fwd.d2go = 0;
             fwd.current_speed = fwd.end_speed; // for next profile call
             fwd.done = true;
