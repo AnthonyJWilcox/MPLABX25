@@ -34,6 +34,7 @@
 #include "motor.h"
 #include "moves.h"
 #include "fwdProfiler.h"
+#include "rotProfiler.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Main Entry Point
@@ -45,7 +46,8 @@ int main ( void )
     /* Initialize all modules */
     SYS_Initialize ( NULL );
     InitPrphls();
-    InitVars();
+    InitFwdVars();
+    InitRotVars();
     flash=true;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
@@ -55,9 +57,12 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            FwdMove(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            if (fwd.done) {
-                InitVars();
+            //FwdMove(PulsesPerCell*2, FORWARD, 1, 250, 0);
+            Rotate(DEG90,1,1,250);
+            FwdRotController();
+            if (rot.done) {
+                InitFwdVars();
+                InitRotVars();
                 InitPrphls();
                 Halt();
                 while(true);

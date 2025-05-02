@@ -7,7 +7,7 @@
 #include "sensor.h"
 #include "gyro.h"
 // *****************************************************************************
-void InitVars (void)
+void InitFwdVars (void)
 {
     //initialise global variables for controller and profiler
     fwd.en2 = fwd.en1 = fwd.en0 = 0;
@@ -17,7 +17,11 @@ void InitVars (void)
     fwd.current_position = fwd.desired_position = 0;
     fwd.direction = 0;
     fwd.done = false;
-    
+    fwd.offset = 0;
+}
+
+void InitRotVars (void)
+{
     rot.en2 = rot.en1 = rot.en0 = 0;
     rot.duty = rot.d2go = 0;
     rot.target_speed = rot.max_speed = rot.end_speed = 0;
@@ -25,7 +29,7 @@ void InitVars (void)
     rot.current_position = rot.desired_position = 0;
     rot.direction = 0;
     rot.done = false;
-    
+    rot.offset = 0;
 }
 
 

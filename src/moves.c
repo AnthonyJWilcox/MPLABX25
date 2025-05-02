@@ -4,8 +4,9 @@
 
 #include "global.h"
 #include "controller.h"
-#include "profiler.h"
 #include "init.h"
+#include "fwdProfiler.h"
+#include "rotProfiler.h"
 
 /*****************************************************************************
 Halt() turns motors off, both RED and GREEN leds ON, waits 1 second,turns
@@ -19,19 +20,36 @@ void FwdMove (float distance, int8_t dir, float acc,
 static uint8_t state=0;
         switch (state) {
                 case 0: // reset profiler and controller variables
-                        InitVars();
+                        InitFwdVars();
                         // initialise profile
                         FwdInit(distance,dir,acc,maxspd,endspd);
                         state = 1;              // ....
                         break;                  // ....
-                case 1: /* Call profiler and controller every dt */
+                case 1: /* Call profiler every dt */
                         FwdProfiler();
-                        if (fwd.done == true) {
+                        if (fwd.done)
                             state = 0; // profile complete so reset state
-                        } else {
-                            FwdRotController();                            
-                        }
                         break;
+        }
+}
+
+/******************************************************************************/
+void Rotate(float distance, int8_t dir, float acc,
+                         float maxspd)
+{
+static uint8_t state=0;
+        switch (state) {
+                case 0: // reset profiler and controller variables
+                        InitRotVars();
+                        // initialise profile
+                        RotInit(distance,dir,acc,maxspd);
+                        state = 1;              // ....
+                        break;                  // ....
+                case 1: /* Call profiler every dt */   
+                        RotProfiler();
+                        if (rot.done)
+                            state = 0; // profile complete
+                                break;
         }
 }
 

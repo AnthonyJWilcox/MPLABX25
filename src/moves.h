@@ -15,3 +15,5 @@
 
 void FwdMove (float count, int8_t dir, float acc,
                          float maxspd, float endspd);
+void Rotate(float distance, int8_t dir, float acc,
+                         float maxspd);

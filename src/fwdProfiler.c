@@ -6,7 +6,6 @@
 #include "global.h"
 #include "fwdProfiler.h"
 #include "controller.h"
-#include "sensor.h"
 /******************************************************************************/
 // The forward or translation profiler needs to be able to maintain a
 // continuous speed at the end of an acc/dec profile i.e. an end speed,
@@ -21,7 +20,7 @@ void FwdInit (float distance, int8_t dir, float acc,
 	fwd.current_speed = fwd.end_speed;
 	fwd.d2go = distance;		//
 	fwd.max_speed = maxspeed;			// pulses/dt
-	fwd.target_speed = fwd.max_speed;	// All speeds pulses/dt
+	fwd.target_speed = maxspeed;	// All speeds pulses/dt
 	fwd.end_speed = endspeed ;			//
 	fwd.set_acc = acc;                  //
 	fwd.done = false;                   // enable move
@@ -31,6 +30,7 @@ void FwdInit (float distance, int8_t dir, float acc,
     fwd.en1 = 0;
     fwd.en2 = 0;
     fwd.duty = 0;
+    fwd.offset = 0;
 }
 /******************************************************************************/
 void FwdProfiler (void)
@@ -64,6 +64,7 @@ void FwdProfiler (void)
 				}
 			break;
 		}
+                //new speed now known
         if (fwd.d2go > fwd.current_speed){
             fwd.d2go -= fwd.current_speed;
             fwd.desired_position += (fwd.current_speed * fwd.direction);

@@ -22,6 +22,7 @@ extern uint16_t recordsize, memptr, memptrlimit, recordnum;
 extern const uint32_t PulsesPerCell;
 extern const uint16_t PulsesPerMM;
 extern const uint16_t MOUSE_OFFSET; 
+extern const uint16_t DEG90;
 
 extern struct {
 	float  en2,en1,en0;
