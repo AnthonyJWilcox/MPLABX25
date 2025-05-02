@@ -48,9 +48,11 @@ int main ( void )
     InitPrphls();
     InitFwdVars();
     InitRotVars();
-    flash=true;
+    flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
+    calibrate_sensors();
+    walls();
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
