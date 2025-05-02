@@ -7,5 +7,5 @@
 #define CLOCKWISE -1           
 #define ANTICLOCKWISE 1
 
-void forward_profiler(void);
-void set_forward_profile (float, int8_t, float, float, float);
+void FwdProfiler(void);
+void FwdInit (float, int8_t, float, float, float);

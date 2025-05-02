@@ -14,5 +14,5 @@
 */
 
 uint16_t execute_move (void);
-uint16_t move_forward (float count, int8_t dir, float acc,
+uint16_t FwdMove (float count, int8_t dir, float acc,
                          float maxspd, float endspd);

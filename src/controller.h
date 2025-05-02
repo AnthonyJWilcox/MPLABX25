@@ -15,7 +15,7 @@
 #define KPROT 1	// proportional constant for rotational controller
 #define KDROT 1	// Derivative constant for rotational controller
 
-void controller (void);
+void FwdRotController (void);
 void disable_motors (void);
 void enable_pwm_right (void);
 void set_PWM_duty_right (int16_t duty);
