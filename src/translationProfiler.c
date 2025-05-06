@@ -29,8 +29,6 @@ void InitTranslate (float distance, int8_t dir, float acc,
     fwd.en0 = 0;
     fwd.en1 = 0;
     fwd.en2 = 0;
-    fwd.correction = 0;
-
 }
 /*************************************************`*****************************/
 void TranslationProfiler (void)

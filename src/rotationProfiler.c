@@ -66,7 +66,7 @@ void RotationProfiler(void)
 
     } else {
         // mouse is on a straight - rpf profile only used for tracking walls
-        // We do not add rpfation correction while turning
+        // We do not add rotation correction while turning
         rpf.current_speed = 0;
         rpf.d2go = 0; // reset distance to exactly zero
 
