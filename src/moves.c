@@ -14,7 +14,7 @@ off the motors and interrupts, turns OFF the GREEN LED and enters an infinite
 loop. LEDs are initialised in case this has not been done previously.
 *****************************************************************************/
 
-void FwdMove (float distance, int8_t dir, float acc,
+void Move (float distance, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;

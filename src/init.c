@@ -32,8 +32,6 @@ void InitRotVars (void)
     rot.offset = 0;
 }
 
-
-
 // *****************************************************************************
 void InitPrphls (void)
 {
@@ -49,5 +47,15 @@ void InitPrphls (void)
     set_PWM_duty_left(0);
     enable_PWM_right();
     enable_PWM_left();
+}
+// *****************************************************************************
+void InitAll(void)
+{
+    InitPrphls();
+    InitFwdVars();
+    InitRotVars();
+    flash=true;
+    POS1CNT = POS2CNT = 0;    // zero position counters
+    NSLEEP_Set();
 }
 // *****************************************************************************

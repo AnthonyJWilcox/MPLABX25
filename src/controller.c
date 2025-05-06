@@ -12,7 +12,7 @@
 
 static int16_t range_limit (int16_t duty, int16_t limit);
 
-void FwdRotController (void)
+void FRcontroller (void)
 {
     left.pulse_count = POS2CNT;
     right.pulse_count = POS1CNT;

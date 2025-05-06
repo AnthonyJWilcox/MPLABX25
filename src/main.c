@@ -45,22 +45,19 @@ int main ( void )
 {
     /* Initialize all modules */
     SYS_Initialize ( NULL );
-    InitPrphls();
-    InitFwdVars();
-    InitRotVars();
-    flash=true;
-    POS1CNT = POS2CNT = 0;    // zero position counters
-    NSLEEP_Set();
+    InitAll();
+
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            //FwdMove(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            Rotate(DEG90,1,1,250);
-            FwdRotController();
-            if (rot.done) {
+            Move(PulsesPerCell*2, FORWARD, 1, 250, 0);
+            //Rotate(DEG90,1,1,250);  
+             FRcontroller();
+            //if (rot.done) {
+            if (fwd.done) {
                 InitFwdVars();
                 InitRotVars();
                 InitPrphls();
