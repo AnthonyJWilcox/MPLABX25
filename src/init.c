@@ -18,22 +18,15 @@ void InitController (void)
     rot.current_position = 0;
 }
 
-void InitProfilers (void)
+void InitProfiler (void)
 {
 
-    tpf.d2go = 0;
-    tpf.target_speed = tpf.max_speed = tpf.end_speed = 0;
-    tpf.current_speed = tpf.required_dec = tpf.set_acc = 0;
-    tpf.desired_position = 0;
-    tpf.direction = 0;
-    tpf.done = false;
-    tpf.offset = 0;
-    rpf.target_speed = rpf.max_speed = rpf.end_speed = 0;
-    rpf.current_speed = rpf.required_dec = rpf.set_acc = 0;
-    rpf.desired_position = 0;
-    rpf.direction = 0;
-    rpf.done = false;
-    rpf.offset = 0;
+    prof.d2go = 0;
+    prof.target_speed = prof.max_speed = prof.end_speed = 0;
+    prof.current_speed = prof.required_dec = prof.set_acc = 0;
+    prof.desired_position = 0;
+    prof.direction = 0;
+    prof.done = false;
 }
 
 // *****************************************************************************
@@ -57,7 +50,7 @@ void InitAll(void)
 {
     InitPrphls();
     InitController();
-    InitProfilers();
+    InitProfiler();
     flash=true;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();

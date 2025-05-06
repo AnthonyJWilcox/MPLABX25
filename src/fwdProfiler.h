@@ -7,5 +7,5 @@
 #define CLOCKWISE -1           
 #define ANTICLOCKWISE 1
 
-void TranslationProfiler(void);
-void InitTranslate (float, int8_t, float, float, float);
+void Profiler(void);
+void InitMove (float, int8_t, float, float, float);

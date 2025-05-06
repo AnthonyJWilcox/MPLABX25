@@ -30,7 +30,7 @@
 #include "global.h"
 #include "init.h"
 #include "sensor.h"
-#include "controller.h"
+#include "FRcontroller.h"
 #include "motor.h"
 #include "moves.h"
 #include "translationProfiler.h"
@@ -53,11 +53,11 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            //Translate(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            Rotate(DEG90,CW,1,250);  
-             FRcontroller();
-            if (rpf.done) {
-            //if (tpf.done) {
+            Move(PulsesPerCell*2, FORWARD, 1, 250, 0);
+            //Rotate(DEG90,CW,1,250);  
+             FRcontroller(3);
+            if (prof.done) {
+            //if (prof.done) {
                InitAll();
                 Halt();
                 while(true);

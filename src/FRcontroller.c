@@ -12,7 +12,7 @@
 
 static int16_t range_limit (int16_t duty, int16_t limit);
 
-void FRcontroller (void)
+void FRcontroller (int8_t mode)
 {
     left.pulse_count = POS2CNT;
     right.pulse_count = POS1CNT;
@@ -25,8 +25,28 @@ void FRcontroller (void)
 	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
 	rot.current_position = (right.pulse_count - left.pulse_count)/2;
 	// calculate forward and rotational offsets
-	fwd.en0 = tpf.desired_position - fwd.current_position;
-	rot.en0 = rpf.desired_position - rot.current_position;
+    //here i have to set direction and mode
+    switch (mode) {
+        case 0: // forward
+            fwd.en0 = prof.desired_position - fwd.current_position;
+            rot.en0 = 0 - rot.current_position;
+            break;
+        case 1:  //reverse
+            fwd.en0 = -prof.desired_position - fwd.current_position;
+            rot.en0 = 0 - rot.current_position;
+            break;           
+        case 2:  // clockwise
+            fwd.en0 = 0 - fwd.current_position;
+            rot.en0 = prof.desired_position - rot.current_position;
+            break;
+        case 3:  //anticlockwise
+            fwd.en0 = 0 - fwd.current_position;
+            rot.en0 = -prof.desired_position - rot.current_position;
+            break;
+            
+        default:
+            break;
+    }
 	// calculate forward and rotational correction components
 	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
                (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD);

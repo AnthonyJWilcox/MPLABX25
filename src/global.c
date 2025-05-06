@@ -41,7 +41,7 @@ struct {
     float desired_position;
     float  d2go;
     int8_t direction, done;
-} tpf, rpf;
+} prof, rpf;
     
 
 struct {
