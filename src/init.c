@@ -49,7 +49,7 @@ void InitPrphls (void)
     float battery;
     battery = read_VBATT();  // read battery and halt if low voltage
     printf("MENG is live .... Battery = %.2f volts\r\n",battery);
-    flash_rate = 500; // show heart-beat
+    flash_rate = 0; // show heart-beat
     initialise_timers();
     gyro_init();
     QEI1_Start();
@@ -65,7 +65,7 @@ void InitAll(void)
     InitPrphls();
     InitController();
     InitProfiler();
-    flash=true;
+    flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
 }
