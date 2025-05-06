@@ -13,7 +13,7 @@
 // A smooth turn is a constant forward speed + a rotation profile
 // The FRcontroller is reset only in a translational move.
 /******************************************************************************/
-void FwdInit (float distance, int8_t dir, float acc,
+void InitTranslate (float distance, int8_t dir, float acc,
                      float maxspeed, float endspeed)
 {
 // set move parameters
@@ -33,7 +33,7 @@ void FwdInit (float distance, int8_t dir, float acc,
     fwd.offset = 0;
 }
 /******************************************************************************/
-void FwdProfiler (void)
+void TranslationProfiler (void)
 {
 	static int8_t state = 0;
 	enum {ACC,DEC};

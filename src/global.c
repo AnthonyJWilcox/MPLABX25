@@ -27,17 +27,22 @@ const uint16_t DEG90 = 37000; // approx
 // at 714 pulses/mm ==> 31416
 const uint16_t MOUSE_OFFSET = 31416; 
  
+
 struct {
-    float  en2,en1,en0;
-	float  duty;
-    float  d2go;
+	float  en2,en1,en0;
+	float  correction;
+    float offset;
+    float current_position;
+} fwd,rot;
+
+struct {
     float target_speed, max_speed, end_speed;
     float current_speed,required_dec,set_acc;
-    float current_position;
     float desired_position;
-    float offset;
+    float  d2go;
     int8_t direction, done;
-} fwd,rot;
+} tpf, rpf;
+    
 
 struct {
     float  en2,en1,en0;

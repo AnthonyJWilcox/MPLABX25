@@ -7,29 +7,33 @@
 #include "sensor.h"
 #include "gyro.h"
 // *****************************************************************************
-void InitFwdVars (void)
+void InitController (void)
 {
     //initialise global variables for controller and profiler
     fwd.en2 = fwd.en1 = fwd.en0 = 0;
-    fwd.duty = fwd.d2go = 0;
-    fwd.target_speed = fwd.max_speed = fwd.end_speed = 0;
-    fwd.current_speed = fwd.required_dec = fwd.set_acc = 0;
-    fwd.current_position = fwd.desired_position = 0;
-    fwd.direction = 0;
-    fwd.done = false;
-    fwd.offset = 0;
+    rot.en2 = rot.en1 = rot.en0 = 0;
+    rot.correction = 0;
+    fwd.correction = 0;
+    fwd.current_position = 0;
+    rot.current_position = 0;
 }
 
-void InitRotVars (void)
+void InitProfilers (void)
 {
-    rot.en2 = rot.en1 = rot.en0 = 0;
-    rot.duty = rot.d2go = 0;
-    rot.target_speed = rot.max_speed = rot.end_speed = 0;
-    rot.current_speed = rot.required_dec = rot.set_acc = 0;
-    rot.current_position = rot.desired_position = 0;
-    rot.direction = 0;
-    rot.done = false;
-    rot.offset = 0;
+
+    tpf.d2go = 0;
+    tpf.target_speed = tpf.max_speed = tpf.end_speed = 0;
+    tpf.current_speed = tpf.required_dec = tpf.set_acc = 0;
+    tpf.desired_position = 0;
+    tpf.direction = 0;
+    tpf.done = false;
+    tpf.offset = 0;
+    rpf.target_speed = rpf.max_speed = rpf.end_speed = 0;
+    rpf.current_speed = rpf.required_dec = rpf.set_acc = 0;
+    rpf.desired_position = 0;
+    rpf.direction = 0;
+    rpf.done = false;
+    rpf.offset = 0;
 }
 
 // *****************************************************************************
@@ -52,8 +56,8 @@ void InitPrphls (void)
 void InitAll(void)
 {
     InitPrphls();
-    InitFwdVars();
-    InitRotVars();
+    InitController();
+    InitProfilers();
     flash=true;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();

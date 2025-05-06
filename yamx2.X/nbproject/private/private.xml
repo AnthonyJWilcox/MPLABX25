@@ -5,6 +5,11 @@
         <group>
             <file>file:/D:/MPLABX25/src/main.c</file>
             <file>file:/D:/MPLABX25/src/rotProfiler.c</file>
+            <file>file:/D:/MPLABX25/src/FRcontroller.h</file>
+            <file>file:/D:/MPLABX25/src/init.c</file>
+            <file>file:/D:/MPLABX25/src/init.h</file>
+            <file>file:/D:/MPLABX25/src/moves.c</file>
+            <file>file:/D:/MPLABX25/src/FRcontroller.c</file>
         </group>
     </open-files>
 </project-private>

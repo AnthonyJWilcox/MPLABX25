@@ -14,20 +14,21 @@ off the motors and interrupts, turns OFF the GREEN LED and enters an infinite
 loop. LEDs are initialised in case this has not been done previously.
 *****************************************************************************/
 
-void Move (float distance, int8_t dir, float acc,
+void Translate (float distance, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;
         switch (state) {
                 case 0: // reset profiler and controller variables
-                        InitFwdVars();
+                        InitController();
+                        InitProfilers();
                         // initialise profile
-                        FwdInit(distance,dir,acc,maxspd,endspd);
+                        InitTranslate(distance,dir,acc,maxspd,endspd);
                         state = 1;              // ....
                         break;                  // ....
                 case 1: /* Call profiler every dt */
-                        FwdProfiler();
-                        if (fwd.done)
+                        TranslationProfiler();
+                        if (tpf.done)
                             state = 0; // profile complete so reset state
                         break;
         }
@@ -40,14 +41,15 @@ void Rotate(float distance, int8_t dir, float acc,
 static uint8_t state=0;
         switch (state) {
                 case 0: // reset profiler and controller variables
-                        InitRotVars();
+                        InitController();
+                        InitProfilers();
                         // initialise profile
-                        RotInit(distance,dir,acc,maxspd);
+                        InitRotate(distance,dir,acc,maxspd);
                         state = 1;              // ....
                         break;                  // ....
                 case 1: /* Call profiler every dt */   
-                        RotProfiler();
-                        if (rot.done)
+                        RotationProfiler();
+                        if (rpf.done)
                             state = 0; // profile complete
                                 break;
         }

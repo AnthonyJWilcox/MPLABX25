@@ -26,16 +26,20 @@ extern const uint16_t DEG90;
 
 extern struct {
 	float  en2,en1,en0;
-	float  duty;
-    float  d2go;
-    float target_speed, max_speed, end_speed;
-    float current_speed,required_dec,set_acc;
+	float  correction;
     float current_position;
-    float desired_position;
-    float offset;
-    int8_t direction, done;
+
 } fwd,rot;
 
+extern struct {
+    float target_speed, max_speed, end_speed;
+    float current_speed,required_dec,set_acc;
+    float desired_position;
+    float  d2go;
+    float offset;
+    int8_t direction, done;
+} tpf, rpf;
+    
 extern struct {
     float  en2,en1,en0;
     float  correction;

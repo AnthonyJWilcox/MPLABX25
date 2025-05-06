@@ -33,8 +33,8 @@
 #include "controller.h"
 #include "motor.h"
 #include "moves.h"
-#include "fwdProfiler.h"
-#include "rotProfiler.h"
+#include "translationProfiler.h"
+#include "rotationProfiler.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Main Entry Point
@@ -53,14 +53,12 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            Move(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            //Rotate(DEG90,1,1,250);  
+            //Translate(PulsesPerCell*2, FORWARD, 1, 250, 0);
+            Rotate(DEG90,CW,1,250);  
              FRcontroller();
-            //if (rot.done) {
-            if (fwd.done) {
-                InitFwdVars();
-                InitRotVars();
-                InitPrphls();
+            if (rpf.done) {
+            //if (tpf.done) {
+               InitAll();
                 Halt();
                 while(true);
             }

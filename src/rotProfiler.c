@@ -15,7 +15,7 @@
 // The mouse exits the rotation move with forward speed = entry speed.
 // this is the only difference between the profilers.
 
-void RotInit (float distance, int8_t dir,
+void InitRotate (float distance, int8_t dir,
                      float acc, float maxspeed)
 {
 
@@ -42,7 +42,7 @@ void RotInit (float distance, int8_t dir,
 /* correction necessary to track the walls using sensor feedback.           */
 /****************************************************************************/
 
-void RotProfiler(void)
+void RotationProfiler(void)
 {
     if (rot.d2go > 0) {
         // mouse is turning so do profile with tracking off

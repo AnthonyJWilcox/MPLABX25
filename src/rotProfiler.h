@@ -12,6 +12,6 @@
 #define KPTRACK 2.5 // 
 
 
-void RotProfiler(void);
-void RotInit (float, int8_t, float, float );
+void RotationProfiler(void);
+void InitRotate (float, int8_t, float, float );
 float tracking_offset (void);
