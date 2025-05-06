@@ -30,12 +30,6 @@ void calibrate_sensors (void)
     read_all_sensors();
     copy_all_sensors_to_ref();
     LED_LEFT_Clear();
-    // MOVE TO 2ND CALIBRATION POSITION = 2 CELLS                                           
-    CORETIMER_DelayMs(1000);
-    LED_LEFT_Set();                     // calibration point 2 cells
-    wait_for_left_button();
-    read_ahead_sensors();
-    LED_LEFT_Clear();
     LED_RIGHT_Set();                    // GREEN to GO
     // MOVE TO START POSITION
     wait_for_right_button();                // wait for right button = GREEN
@@ -175,7 +169,5 @@ void walls (void)
    wall.front = ((sensor_current[L0] + sensor_current[R0]) > 
                 ((sensor_reference[L0] + sensor_reference[R0])
                  * FRONT_WALL_FACTOR));
-   wall.ahead = (sensor_current[L0] + sensor_current[R0]) > 
-                   (ahead[0] +ahead[1]);
 }
 // *****************************************************************************

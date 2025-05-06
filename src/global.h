@@ -37,13 +37,12 @@ extern struct {
 	int16_t duty;
 } left,right;
 
-//Profilers
+//Profiler
 extern struct {
     float target_speed, max_speed, end_speed;
     float current_speed,required_dec,set_acc;
     float desired_position;
     float  d2go;
-    float offset;
     int8_t direction, done;
 } prf;
 
@@ -58,10 +57,6 @@ extern struct {
    uint8_t left;
    uint8_t right;
    uint8_t front;
-   uint8_t ahead;
 } wall;
-
-
-
 
 /****************************************************************************/
