@@ -29,21 +29,20 @@
 #include "definitions.h"                // SYS function prototypes
 #include "global.h"
 #include "init.h"
-#include "sensor.h"
 #include "FRcontroller.h"
 #include "motor.h"
 #include "moves.h"
-#include "translationProfiler.h"
-#include "rotationProfiler.h"
+
 // *****************************************************************************
 // *****************************************************************************
 // Section: Main Entry Point
 // *****************************************************************************
 // *****************************************************************************
+enum dirn {FWD,REV,CW,ACW};
 
 int main ( void )
 {
-    /* Initialize all modules */
+    /* Initialise all modules */
     SYS_Initialize ( NULL );
     InitAll();
 
@@ -53,25 +52,15 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            Move(PulsesPerCell*2, FORWARD, 1, 250, 0);
-            //Rotate(DEG90,CW,1,250);  
-             FRcontroller(3);
-            if (prof.done) {
-            //if (prof.done) {
-               InitAll();
+            Move(PulsesPerCell*2, FWD, 1, 250, 0);
+            if (prf.done) {
+                InitAll();
                 Halt();
                 while(true);
             }
         }
     }    
-
     /* Execution should not come here during normal operation */
-
     return ( EXIT_FAILURE );
 }
-
-
-/*******************************************************************************
- End of File
-*/
-
+/*****************************************************************************/

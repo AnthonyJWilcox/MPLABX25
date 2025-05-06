@@ -12,7 +12,7 @@
 
 static int16_t range_limit (int16_t duty, int16_t limit);
 
-void FRcontroller (int8_t mode)
+void FRcontroller ()
 {
     left.pulse_count = POS2CNT;
     right.pulse_count = POS1CNT;
@@ -24,26 +24,24 @@ void FRcontroller (int8_t mode)
 	// calculate mouse position
 	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
 	rot.current_position = (right.pulse_count - left.pulse_count)/2;
-	// calculate forward and rotational offsets
-    //here i have to set direction and mode
-    switch (mode) {
+    //set  mode = FWD,REV,CW,ACW
+    switch (prf.direction) {
         case 0: // forward
-            fwd.en0 = prof.desired_position - fwd.current_position;
+            fwd.en0 = prf.desired_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
             break;
         case 1:  //reverse
-            fwd.en0 = -prof.desired_position - fwd.current_position;
+            fwd.en0 = -prf.desired_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
             break;           
         case 2:  // clockwise
             fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = prof.desired_position - rot.current_position;
+            rot.en0 = prf.desired_position - rot.current_position;
             break;
         case 3:  //anticlockwise
             fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = -prof.desired_position - rot.current_position;
+            rot.en0 = -prf.desired_position - rot.current_position;
             break;
-            
         default:
             break;
     }

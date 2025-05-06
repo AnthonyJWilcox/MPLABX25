@@ -6,6 +6,7 @@
 #include "motor.h"
 #include "sensor.h"
 #include "gyro.h"
+#include "init.h"
 // *****************************************************************************
 void InitController (void)
 {
@@ -17,18 +18,31 @@ void InitController (void)
     fwd.current_position = 0;
     rot.current_position = 0;
 }
-
+// *****************************************************************************
 void InitProfiler (void)
 {
 
-    prof.d2go = 0;
-    prof.target_speed = prof.max_speed = prof.end_speed = 0;
-    prof.current_speed = prof.required_dec = prof.set_acc = 0;
-    prof.desired_position = 0;
-    prof.direction = 0;
-    prof.done = false;
+    prf.d2go = 0;
+    prf.target_speed = prf.max_speed = prf.end_speed = 0;
+    prf.current_speed = prf.required_dec = prf.set_acc = 0;
+    prf.desired_position = 0;
+    prf.direction = 0;
+    prf.done = false;
 }
-
+// *****************************************************************************
+void InitMove (float distance, int8_t dir, float acc,
+                     float maxspeed, float endspeed)
+{
+// set move parameters
+	prf.current_speed = prf.end_speed;
+	prf.d2go = distance;		//
+	prf.max_speed = maxspeed;			// pulses/dt
+	prf.target_speed = maxspeed;	// All speeds pulses/dt
+	prf.end_speed = endspeed ;			//
+	prf.set_acc = acc;                  //
+	prf.done = false;                   // enable move
+    prf.direction = dir;
+}
 // *****************************************************************************
 void InitPrphls (void)
 {

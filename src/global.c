@@ -26,7 +26,6 @@ const uint16_t DEG90 = 37000; // approx
 // mouse backed up to wall gives 44mm from cell centre
 // at 714 pulses/mm ==> 31416
 const uint16_t MOUSE_OFFSET = 31416; 
- 
 
 struct {
 	float  en2,en1,en0;
@@ -41,7 +40,7 @@ struct {
     float desired_position;
     float  d2go;
     int8_t direction, done;
-} prof, rpf;
+} prf, rpf;
     
 
 struct {

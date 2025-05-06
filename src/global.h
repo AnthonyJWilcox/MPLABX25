@@ -45,7 +45,7 @@ extern struct {
     float  d2go;
     float offset;
     int8_t direction, done;
-} prof, rpf;
+} prf;
 
 // tracking controller (if required))
 extern struct {
