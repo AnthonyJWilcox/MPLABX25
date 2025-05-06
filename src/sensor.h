@@ -19,8 +19,6 @@ uint16_t  read_WS1 (void);
 void read_tracking_sensors (void);
 void read_front_sensors (void);
 void read_side_sensors (void);
-void read_ahead_sensors (void);
-
 void read_all_sensors(void);
 void copy_all_sensors_to_ref (void);
 void calibrate_sensors (void);

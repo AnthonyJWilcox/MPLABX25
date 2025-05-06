@@ -80,6 +80,7 @@
         <itemPath>../src/button.h</itemPath>
       </logicalFolder>
       <itemPath>../src/global.h</itemPath>
+      <itemPath>../src/track2.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -158,6 +159,7 @@
         <itemPath>../src/moves.c</itemPath>
         <itemPath>../src/FRcontroller.c</itemPath>
         <itemPath>../src/profiler.c</itemPath>
+        <itemPath>../src/track2.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="drivers" projectFiles="true">
         <itemPath>../src/button.c</itemPath>
@@ -166,8 +168,8 @@
         <itemPath>../src/init.c</itemPath>
         <itemPath>../src/isr.c</itemPath>
         <itemPath>../src/motor.c</itemPath>
-        <itemPath>../src/sensor.c</itemPath>
         <itemPath>../src/timer.c</itemPath>
+        <itemPath>../src/sensor.c</itemPath>
       </logicalFolder>
       <itemPath>../src/main.c</itemPath>
       <itemPath>../src/global.c</itemPath>

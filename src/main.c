@@ -32,6 +32,7 @@
 #include "FRcontroller.h"
 #include "motor.h"
 #include "moves.h"
+#include "sensor.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -45,7 +46,7 @@ int main ( void )
     /* Initialise all modules */
     SYS_Initialize ( NULL );
     InitAll();
-
+    calibrate_sensors();
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
