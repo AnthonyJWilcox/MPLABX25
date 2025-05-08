@@ -25,6 +25,13 @@ extern const uint16_t MOUSE_OFFSET;
 extern const uint16_t DEG90;
 extern const float DELTA_T;
 
+extern const float KPFWD;	// proportional constant for forward controller
+extern const float KDFWD;	// Derivative constant for forward controller
+extern const float KPROT;	// proportional constant for rotational controller
+extern const float KDROT;	// Derivative constant for rotational controller
+extern const float KPSTEER; // proportional constant for tracking controller
+extern const float KDSTEER; // Derivative constant for tracking controller
+extern const float MAXSTEER; // max steering correction
 //Controller variables
 extern struct {
 	float  en2,en1,en0;
@@ -51,7 +58,7 @@ extern struct {
 extern struct {
     float  en2,en1,en0;
     float  correction;
-} track;
+} steering;
 
 //Walls
 extern struct {

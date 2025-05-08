@@ -6,11 +6,6 @@
 #define MAXDUTY 599
 #define MINDUTY 0
 
-#define KPFWD 1	// proportional constant for forward controller
-#define KDFWD 1	// Derivative constant for forward controller
-#define KPROT 1	// proportional constant for rotational controller
-#define KDROT 1	// Derivative constant for rotational controller
-
 void FRcontroller (void);
 void disable_motors (void);
 void enable_pwm_right (void);

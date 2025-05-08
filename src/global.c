@@ -22,7 +22,13 @@ uint16_t sensor_reference[6], sensor_current[6], ahead[2];
  * Wheel track = 72mm outside, 58mm inside
  * So assume 65mm centre ==> DEG90 = pi*D/4 = 51mm = 36414
 */
-
+const float KPFWD = 1;	// proportional constant for forward controller
+const float KDFWD = 0.001;	// Derivative constant for forward controller
+const float KPROT = 1;	// proportional constant for rotational controller
+const float KDROT = 0.001;	// Derivative constant for rotational controller
+const float KPSTEER = 10; // proportional constant for tracking controller
+const float KDSTEER = .01; // Derivative constant for tracking controller
+const float MAXSTEER = 100; // max steering correction
 const int32_t PulsesPerCell = 128594;
 const int16_t PulsesPerMM = 714; 
 const int32_t DEG90 = 36414; // approx!! define after test.
@@ -30,7 +36,7 @@ const int32_t DEG90 = 36414; // approx!! define after test.
 // mouse backed up to wall gives 44mm from cell centre
 // at 714 pulses/mm ==> 31416
 const int32_t MOUSE_OFFSET = 31416;
-const float DELTA_T = 0.001 ;  // 1ms delta_t
+const float DELTA_T = .001 ;  // 1ms delta_t
 
 struct {
 	float  en2,en1,en0;
@@ -47,11 +53,10 @@ struct {
     int8_t direction, done;
 } prf;
     
-
 struct {
     float  en2,en1,en0;
 	float  correction;
-} track;
+} steering;
 
 struct {
    uint8_t left;
