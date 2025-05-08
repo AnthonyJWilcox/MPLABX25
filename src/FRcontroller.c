@@ -12,6 +12,14 @@
 
 static int16_t range_limit (int16_t duty, int16_t limit);
 
+// *****************************************************************************
+void InitController (void)
+{
+    //initialise global variables for controller and profiler
+    fwd.en2 = fwd.en1 = fwd.en0 = 0;
+    rot.en2 = rot.en1 = rot.en0 = 0;
+}
+
 void FRcontroller ()
 {
     left.pulse_count = POS2CNT;

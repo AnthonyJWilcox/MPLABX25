@@ -53,11 +53,11 @@ int main ( void )
         SYS_Tasks ( );
         if (tick) {
             tick = false;
-            Move(PulsesPerCell*2, FWD, 1, 250, 0);
+            Move(PulsesPerCell*2, FWD, 1, 250, 50);
             if (prf.done) {
-                InitAll();
-                Halt();
-                while(true);
+                    InitAll();
+                    Halt();
+                    while(true);
             }
         }
     }    

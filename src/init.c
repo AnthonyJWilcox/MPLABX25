@@ -8,42 +8,6 @@
 #include "gyro.h"
 #include "init.h"
 // *****************************************************************************
-void InitController (void)
-{
-    //initialise global variables for controller and profiler
-    fwd.en2 = fwd.en1 = fwd.en0 = 0;
-    rot.en2 = rot.en1 = rot.en0 = 0;
-    rot.correction = 0;
-    fwd.correction = 0;
-    fwd.current_position = 0;
-    rot.current_position = 0;
-}
-// *****************************************************************************
-void InitProfiler (void)
-{
-
-    prf.d2go = 0;
-    prf.target_speed = prf.max_speed = prf.end_speed = 0;
-    prf.current_speed = prf.required_dec = prf.set_acc = 0;
-    prf.desired_position = 0;
-    prf.direction = 0;
-    prf.done = false;
-}
-// *****************************************************************************
-void InitMove (float distance, int8_t dir, float acc,
-                     float maxspeed, float endspeed)
-{
-// set move parameters
-	prf.current_speed = prf.end_speed;
-	prf.d2go = distance;		//
-	prf.max_speed = maxspeed;			// pulses/dt
-	prf.target_speed = maxspeed;	// All speeds pulses/dt
-	prf.end_speed = endspeed ;			//
-	prf.set_acc = acc;                  //
-	prf.done = false;                   // enable move
-    prf.direction = dir;
-}
-// *****************************************************************************
 void InitPrphls (void)
 {
     float battery;

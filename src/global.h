@@ -23,6 +23,7 @@ extern const uint32_t PulsesPerCell;
 extern const uint16_t PulsesPerMM;
 extern const uint16_t MOUSE_OFFSET; 
 extern const uint16_t DEG90;
+extern const float DELTA_T;
 
 //Controller variables
 extern struct {

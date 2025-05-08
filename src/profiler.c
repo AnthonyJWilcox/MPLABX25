@@ -14,6 +14,18 @@
 // The FRcontroller is reset only in a translational move.
 /******************************************************************************/
 
+void InitProfiler (void)
+{
+
+    prf.d2go = 0;
+    prf.max_speed = 0;
+    prf.end_speed = 0;
+    prf.current_speed = 0;
+    prf.set_acc = 0;
+    prf.desired_position = 0;
+    prf.direction = 0;
+    prf.done = false;
+}
 /*************************************************`*****************************/
 void Profiler (void)
 {
