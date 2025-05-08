@@ -14,31 +14,29 @@ uint16_t  read_WS6 (void)
 {
     WE6_R0_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH24);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH24))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH24));
     WE6_R0_Clear();
     return (ADCHS_ChannelResultGet(ADCHS_CH24));
 }
 // *****************************************************************************
 uint16_t  read_WS5 (void)
 {
+    // rolling average filter implemented for steering sensors
+    static float last=0, current = 0, a = 0.8;
+    last = current;
     WE5_R60_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH40);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH40))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH40));
     WE5_R60_Clear();
-    return (ADCHS_ChannelResultGet(ADCHS_CH40));
+    current = ADCHS_ChannelResultGet(ADCHS_CH40);
+    return (a*current + (1-a)*last);
 }
 // *****************************************************************************
 uint16_t  read_WS4 (void)
 {
     WE4_R90_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH41);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH41))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH41));
     WE4_R90_Clear();
     return (ADCHS_ChannelResultGet(ADCHS_CH41));
 }
@@ -47,31 +45,29 @@ uint16_t  read_WS3 (void)
 {
     WE3_L90_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH48);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH48))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH48));
     WE3_L90_Clear();
     return (ADCHS_ChannelResultGet(ADCHS_CH48));
 }
 // *****************************************************************************
 uint16_t  read_WS2 (void)
 {
+    // rolling average filter implemented for steering sensors
+    static float last=0, current = 0, a = 0.8;
+    last = current;
     WE2_L60_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH25);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH25))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH25));
     WE2_L60_Clear();
-    return (ADCHS_ChannelResultGet(ADCHS_CH25));
+    current = ADCHS_ChannelResultGet(ADCHS_CH25);
+    return (a*current + (1-a)*last);
 }
 // *****************************************************************************
 uint16_t  read_WS1 (void)
 {
     WE1_L0_Set() ; //turn LED on
     ADCHS_ChannelConversionStart(ADCHS_CH27);
-    while (!ADCHS_ChannelResultIsReady(ADCHS_CH27))
-    {
-    }
+    while (!ADCHS_ChannelResultIsReady(ADCHS_CH27));
     WE1_L0_Clear();
     return (ADCHS_ChannelResultGet(ADCHS_CH27));
 }
