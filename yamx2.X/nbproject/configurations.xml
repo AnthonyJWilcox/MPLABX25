@@ -78,6 +78,7 @@
         <itemPath>../src/sensor.h</itemPath>
         <itemPath>../src/timer.h</itemPath>
         <itemPath>../src/button.h</itemPath>
+        <itemPath>../src/debug.h</itemPath>
       </logicalFolder>
       <itemPath>../src/global.h</itemPath>
       <itemPath>../src/units.h</itemPath>
@@ -169,6 +170,7 @@
         <itemPath>../src/motor.c</itemPath>
         <itemPath>../src/timer.c</itemPath>
         <itemPath>../src/sensor.c</itemPath>
+        <itemPath>../src/debug.c</itemPath>
       </logicalFolder>
       <itemPath>../src/main.c</itemPath>
       <itemPath>../src/global.c</itemPath>

@@ -33,6 +33,8 @@
 #include "motor.h"
 #include "moves.h"
 #include "sensor.h"
+#include "button.h"
+#include "fram.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -46,21 +48,32 @@ int main ( void )
     /* Initialise all modules */
     SYS_Initialize ( NULL );
     InitAll();
-    calibrate_sensors();
-    while ( true )
-    {
-        /* Maintain state machines of all polled MPLAB Harmony modules. */
-        SYS_Tasks ( );
-        if (tick) {
-            tick = false;
-            Move(PulsesPerCell*5, FWD, 1, 100, 0);
-            if (prf.done) {
-                    InitAll();
-                    Halt();
-                    while(true);
+    LED_LEFT_Clear();
+    LED_RIGHT_Set();     
+    // upload = LEFT or run = RIGHT
+    if (wait_for_button() == LEFT) {
+        flash_rate = 100;
+        upload();
+    } else {
+    //LEFT LED asks for press of left button to start calibration
+    //RIGHT LED indicates calibration done - ready to go 
+        calibrate_sensors();
+        while ( true )
+        {
+            /* Maintain state machines of all polled MPLAB Harmony modules. */
+            SYS_Tasks ( );
+            if (tick) {
+                tick = false;
+                Move(PulsesPerCell*5, FWD, 1, 100, 0);
+                write_record();
+                if (prf.done) {
+                        InitAll();
+                        Halt();
+                        while(true);
+                }
             }
         }
-    }    
+    }
     /* Execution should not come here during normal operation */
     return ( EXIT_FAILURE );
 }

@@ -22,14 +22,19 @@
 // This structure is written to FRAM and
 // stores the retrieved record prior to printing to UART
 struct {
-        uint32_t  left_pulse_count, right_pulse_count;
+        uint16_t  L60;
+        uint16_t  R60;
+        uint16_t  L0;
+        uint16_t  R0;
 } dataq;
 /****************************************************************************/
 // this must match the structure contents
   static void init_record(void)
 {
-    dataq.left_pulse_count = left.pulse_count;
-    dataq.right_pulse_count = right.pulse_count;
+        dataq.L60 = sensor_current[L60];
+        dataq.R60 = sensor_current[R60];
+        dataq.L0 = sensor_current[L0];
+        dataq.R0 = sensor_current[R0];
 }
   
 /****************************************************************************/
@@ -37,7 +42,7 @@ struct {
   
  static void print_header(void)
 {
-    printf("lpos    rpos \r\n");
+    printf("L60  L0    R0   R60\r\n");
 }
 /****************************************************************************/
 /* This function must be modified to match the record being transmitted.
@@ -45,9 +50,7 @@ struct {
  * more traditional types .... */
   static void print_record(void)
 {
-    printf("%ld %ld\r\n", 
-            (long) dataq.left_pulse_count, 
-            (long) dataq.right_pulse_count);
+    printf("%d %d %d %d\r\n",dataq.L60,dataq.L0,dataq.R0,dataq.R60 );
 }
 /****************************************************************************/
 /* Enable FRAM write mode */

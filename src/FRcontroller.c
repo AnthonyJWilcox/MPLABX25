@@ -6,6 +6,7 @@
 #include "FRcontroller.h"
 #include "global.h"
 #include "sensor.h"
+#include "debug.h"
 
 // FWD/ROT controller only - no tracking correction
 // desired positions set by profiler, which initialises the structures fwd, rot
@@ -39,7 +40,7 @@ void FRcontroller ()
         (steering.en0 - 2*steering.en1 + steering.en2) * KDSTEER / DELTA_T; 
     //printf("\r\n%f",steering.correction);
     steering.correction = range_limit (steering.correction, MAXSTEER);
-    printf("\r\n%d",(signed int)steering.correction);
+    //printf("\r\n%d",(signed int)steering.correction);
 	// calculate mouse position
 	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
 	rot.current_position = (right.pulse_count - left.pulse_count)/2;
@@ -90,7 +91,7 @@ int16_t steering_error (void)
 int16_t error = 0;
 int16_t right_error, left_error;
 
-read_tracking_sensors();
+read_all_sensors();
 walls();
 left_error = (sensor_reference[L60] - sensor_current[L60]);
 right_error = (sensor_reference[R60] - sensor_current[R60]);
