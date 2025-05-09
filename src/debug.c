@@ -12,7 +12,6 @@ void print_wall_readings (void)
     }
 }
 
-
 void print_wall_detect (void)
 {
     walls();

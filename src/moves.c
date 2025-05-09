@@ -5,33 +5,28 @@
 #include "FRcontroller.h"
 #include "init.h"
 #include "profiler.h"
-// *****************************************************************************
-void InitMove (float distance, int8_t dir, float acc,
-                     float maxspeed, float endspeed)
-{
-// set move parameters
-	prf.current_speed = prf.end_speed;
-	prf.d2go = distance;		//
-	prf.max_speed = maxspeed;			// pulses/dt
-	prf.target_speed = maxspeed;	// All speeds pulses/dt
-	prf.end_speed = endspeed ;			//
-	prf.set_acc = acc;                  //
-	prf.done = false;                   // enable move
-    prf.direction = dir;
-}
+#include "units.h"
 /*****************************************************************************/
 void Move (float distance, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;
-        switch (state) {
-                case 0: // reset profiler and controller variables
-                        //InitController();
-                        InitProfiler();                       
-                        // initialise the move
-                        InitMove(distance,dir,acc,maxspd,endspd);
-                        state = 1;              // ....
-                        break;                  // ....
+    switch (state) {
+        case 0: // reset profiler and controller variables
+            //InitController();                
+            // initialise the move
+            // passed parameters are real units - mm, mm/s etc so ..
+            // convert to mouse units
+            prf.current_speed = prf.end_speed;
+            prf.d2go = mm_to_pulses(distance);		
+            prf.max_speed = mmps_to_ppdt(maxspd);			
+            prf.target_speed = prf.max_speed;	
+            prf.end_speed = mmps_to_ppdt(endspd) ;			
+            prf.set_acc = mmps2_to_ppdt2(acc);                  
+            prf.done = false;                   // enable move
+            prf.direction = dir;
+            state = 1;              // ....
+            break;                  // ....
                 case 1: /* Call profiler every dt */
                         Profiler();
                         FRcontroller();

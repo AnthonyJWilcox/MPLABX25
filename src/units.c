@@ -16,11 +16,11 @@ float pulses_to_mm (float pulses)
 
 float mmps_to_ppdt (float mmps)
 {
-    return (mmps * DELTA_T);
+    return (mmps * PulsesPerMM * DELTA_T);
 }
 
 float mmps2_to_ppdt2 (float mmps2 )
 {
-    return (mmps2 * DELTA_T * DELTA_T);
+    return (mmps2 * PulsesPerMM * DELTA_T * DELTA_T);
 }
 

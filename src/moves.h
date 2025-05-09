@@ -13,7 +13,5 @@
  * PPCELL = 180 * PPMM = 128594
 */
 
-void Move (float count, int8_t dir, float acc,
-                         float maxspd, float endspd);
-void Rotate(float distance, int8_t dir, float acc,
-                         float maxspd);
+void Move (float, int8_t, float, float , float );
+/*****************************************************************************/

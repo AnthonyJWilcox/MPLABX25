@@ -64,7 +64,8 @@ int main ( void )
             SYS_Tasks ( );
             if (tick) {
                 tick = false;
-                Move(PulsesPerCell*5, FWD, 1, 100, 0);
+                // move(d2go, dir,acc,maxspeed,)
+                Move(900, FWD, 100, 1000, 0);
                 write_record();
                 if (prf.done) {
                         InitAll();

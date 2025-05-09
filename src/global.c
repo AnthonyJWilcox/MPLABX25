@@ -29,6 +29,7 @@ const float KDROT = 0.001;	// Derivative constant for rotational controller
 const float KPSTEER = 10; // proportional constant for tracking controller
 const float KDSTEER = .01; // Derivative constant for tracking controller
 const float MAXSTEER = 100; // max steering correction
+
 const int32_t PulsesPerCell = 128594;
 const int16_t PulsesPerMM = 714; 
 const int32_t DEG90 = 36414; // approx!! define after test.
@@ -36,7 +37,12 @@ const int32_t DEG90 = 36414; // approx!! define after test.
 // mouse backed up to wall gives 44mm from cell centre
 // at 714 pulses/mm ==> 31416
 const int32_t MOUSE_OFFSET = 31416;
-const float DELTA_T = .001 ;  // 1ms delta_t
+const float DELTA_T = 0.001 ;  // 1ms delta_t
+
+// maze/mouse  SI units
+const uint16_t CELL = 0.180;
+const uint16_t START_OFFSET = 0.044;
+
 
 struct {
 	float  en2,en1,en0;

@@ -25,6 +25,10 @@ extern const uint16_t MOUSE_OFFSET;
 extern const uint16_t DEG90;
 extern const float DELTA_T;
 
+// maze/mouse real units
+extern const uint16_t CELL;
+extern const uint16_t START_OFFSET;
+
 extern const float KPFWD;	// proportional constant for forward controller
 extern const float KDFWD;	// Derivative constant for forward controller
 extern const float KPROT;	// proportional constant for rotational controller
