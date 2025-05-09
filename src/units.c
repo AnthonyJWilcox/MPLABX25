@@ -5,22 +5,22 @@
 #include "definitions.h"
 #include "global.h"
 
-float mm_to_pulses (float mm)
+float m_to_pulses (float m)
 {
-    return (mm*PulsesPerMM);  // PPMM is pulses per mm   
+    return (m*PulsesPerMM*1000);  // PPMM is pulses per mm   
 }
-float pulses_to_mm (float pulses)
+float pulses_to_m (float pulses)
 {
-    return (pulses/PulsesPerMM);
-}
-
-float mmps_to_ppdt (float mmps)
-{
-    return (mmps * PulsesPerMM * DELTA_T);
+    return (pulses/(PulsesPerMM *1000));
 }
 
-float mmps2_to_ppdt2 (float mmps2 )
+float mps_to_ppdt (float mps)
 {
-    return (mmps2 * PulsesPerMM * DELTA_T * DELTA_T);
+    return (mps * PulsesPerMM *1000 * DELTA_T);
+}
+
+float mps2_to_ppdt2 (float mps2 )
+{
+    return (mps2 * PulsesPerMM * 1000 * DELTA_T * DELTA_T);
 }
 

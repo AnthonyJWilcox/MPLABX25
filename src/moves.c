@@ -7,7 +7,7 @@
 #include "profiler.h"
 #include "units.h"
 /*****************************************************************************/
-void Move (float distance, int8_t dir, float acc,
+void Move (float d2go, int8_t dir, float acc,
                          float maxspd, float endspd )
 {
 static uint8_t state=0;
@@ -18,11 +18,11 @@ static uint8_t state=0;
             // passed parameters are real units - mm, mm/s etc so ..
             // convert to mouse units
             prf.current_speed = prf.end_speed;
-            prf.d2go = mm_to_pulses(distance);		
-            prf.max_speed = mmps_to_ppdt(maxspd);			
+            prf.d2go = m_to_pulses(d2go);		
+            prf.max_speed = mps_to_ppdt(maxspd);			
             prf.target_speed = prf.max_speed;	
-            prf.end_speed = mmps_to_ppdt(endspd) ;			
-            prf.set_acc = mmps2_to_ppdt2(acc);                  
+            prf.end_speed = mps_to_ppdt(endspd) ;			
+            prf.set_acc = mps2_to_ppdt2(acc);                  
             prf.done = false;                   // enable move
             prf.direction = dir;
             state = 1;              // ....

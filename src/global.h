@@ -19,15 +19,15 @@ enum {L0,L60,L90,R90,R60,R0};
 enum {LEFT,RIGHT};
 
 extern uint16_t recordsize, memptr, memptrlimit, recordnum;
-extern const uint32_t PulsesPerCell;
-extern const uint16_t PulsesPerMM;
-extern const uint16_t MOUSE_OFFSET; 
-extern const uint16_t DEG90;
+extern const float PulsesPerCell;
+extern const float PulsesPerMM;
+extern const float MOUSE_OFFSET; 
+extern const float DEG90;
 extern const float DELTA_T;
 
 // maze/mouse real units
-extern const uint16_t CELL;
-extern const uint16_t START_OFFSET;
+extern const float CELL;
+extern const float START_OFFSET;
 
 extern const float KPFWD;	// proportional constant for forward controller
 extern const float KDFWD;	// Derivative constant for forward controller
