@@ -12,9 +12,9 @@ void Move (float d2go, int8_t dir, float acc,
 {
 static uint8_t state=0;
     switch (state) {
-        case 0: // reset profiler and controller variables
-            //InitController();                
-            // initialise the move
+        case 0: // initialise controller variables
+            InitController();                
+            // initialise the profiler
             // passed parameters are real units - mm, mm/s etc so ..
             // convert to mouse units
             prf.current_speed = prf.end_speed;
@@ -27,12 +27,12 @@ static uint8_t state=0;
             prf.direction = dir;
             state = 1;              // ....
             break;                  // ....
-                case 1: /* Call profiler every dt */
-                        Profiler();
-                        FRcontroller();
-                        if (prf.done)
-                            state = 0; // profile complete so reset state
-                        break;
+        case 1: /* Call profiler every dt */
+                Profiler();
+                FRcontroller();
+                if (prf.done)
+                    state = 0; // profile complete so reset state
+                break;
         }
 }
 /******************************************************************************/

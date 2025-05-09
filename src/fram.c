@@ -4,6 +4,7 @@
 #include "definitions.h"
 #include  "fram.h"
 #include "global.h"
+#include "units.h"
 
 // local functions declared 
   static void print_record(void);
@@ -22,6 +23,7 @@
 // This structure is written to FRAM and
 // stores the retrieved record prior to printing to UART
 struct {
+        float d2go;
         uint16_t  L60;
         uint16_t  R60;
         uint16_t  L0;
@@ -31,10 +33,11 @@ struct {
 // this must match the structure contents
   static void init_record(void)
 {
-        dataq.L60 = sensor_current[L60];
-        dataq.R60 = sensor_current[R60];
-        dataq.L0 = sensor_current[L0];
-        dataq.R0 = sensor_current[R0];
+    dataq.d2go = prf.d2go;
+    dataq.L60 = sensor_current[L60];
+    dataq.R60 = sensor_current[R60];
+    dataq.L0 = sensor_current[L0];
+    dataq.R0 = sensor_current[R0];
 }
   
 /****************************************************************************/
@@ -42,7 +45,7 @@ struct {
   
  static void print_header(void)
 {
-    printf("L60  L0    R0   R60\r\n");
+    printf("D2GO  L60  L0    R0   R60\r\n");
 }
 /****************************************************************************/
 /* This function must be modified to match the record being transmitted.
@@ -50,7 +53,8 @@ struct {
  * more traditional types .... */
   static void print_record(void)
 {
-    printf("%d %d %d %d\r\n",dataq.L60,dataq.L0,dataq.R0,dataq.R60 );
+    printf("%f %d %d %d %d\r\n", pulses_to_m(dataq.d2go), dataq.L60,dataq.L0,
+            dataq.R0,dataq.R60 );
 }
 /****************************************************************************/
 /* Enable FRAM write mode */
