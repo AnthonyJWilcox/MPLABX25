@@ -50,7 +50,7 @@ void FRcontroller ()
     switch (prf.direction) {
         case 0: // forward
             fwd.en0 = prf.desired_position - fwd.current_position;
-            rot.en0 = 0 - rot.current_position + steering.correction;
+            rot.en0 = 0 - rot.current_position - steering.correction;
             break;
         case 1:  //reverse
             fwd.en0 = -prf.desired_position - fwd.current_position;
