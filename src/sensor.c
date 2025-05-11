@@ -96,6 +96,7 @@ void calibrate_sensors (void)
     wait_for_right_button();                // wait for right button = GREEN
     CORETIMER_DelayMs(2000);            // delay after pressing GO
     LED_RIGHT_Clear();
+    read_all_sensors();
 }
 // *****************************************************************************
 void read_all_sensors (void)
@@ -108,7 +109,7 @@ void read_all_sensors (void)
     sensor_current[R0] = read_WS6()>>2;
 }
 // *****************************************************************************
-void read_tracking_sensors (void)
+void read_steering_sensors (void)
 {
     sensor_current[L60] = read_WS2()>>2;    
     sensor_current[R60] = read_WS5()>>2;

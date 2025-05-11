@@ -14,7 +14,7 @@
 extern volatile uint8_t tick, flash;
 extern volatile uint16_t flash_rate;
 
-extern uint16_t sensor_reference[6], sensor_current[6], ahead[2];
+extern uint16_t sensor_reference[6], sensor_current[6];
 enum {L0,L60,L90,R90,R60,R0};
 enum {LEFT,RIGHT};
 

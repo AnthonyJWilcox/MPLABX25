@@ -9,7 +9,7 @@
 volatile uint8_t tick = false, flash = false;
 volatile uint16_t flash_rate = 500;
 
-uint16_t sensor_reference[6], sensor_current[6], ahead[2];
+uint16_t sensor_reference[6], sensor_current[6];
 
 /* maze and mouse constants
  * encoder res * quadrature * gearing = pulses per rev
@@ -26,8 +26,8 @@ const float KPFWD = 1;	// proportional constant for forward controller
 const float KDFWD = 0.001;	// Derivative constant for forward controller
 const float KPROT = 1;	// proportional constant for rotational controller
 const float KDROT = 0.001;	// Derivative constant for rotational controller
-const float KPSTEER = 10; // proportional constant for tracking controller
-const float KDSTEER = .01; // Derivative constant for tracking controller
+const float KPSTEER = 1.5; // proportional constant for tracking controller
+const float KDSTEER = .003; // Derivative constant for tracking controller
 const float MAXSTEER = 100; // max steering correction
 
 const float PulsesPerCell = 128594;

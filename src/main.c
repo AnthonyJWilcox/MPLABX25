@@ -64,10 +64,8 @@ int main ( void )
             SYS_Tasks ( );
             if (tick) {
                 tick = false;
-                // move(d2go, dir, acc, maxspeed,)
-                // SI units m,s
-                Move(CELL*5, FWD, 1, 0.5, 0);
-                // writing distance, sensor values
+                // move(d2go, dir,acc,maxspeed,)
+                Move(CELL*5, FWD, 1, 1, 0);
                 write_record();
                 if (prf.done) {
                         InitAll();

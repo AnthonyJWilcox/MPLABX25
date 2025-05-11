@@ -16,7 +16,7 @@ uint16_t  read_WS3 (void);
 uint16_t  read_WS2 (void);
 uint16_t  read_WS1 (void);
 
-void read_tracking_sensors (void);
+void read_steering_sensors (void);
 void read_front_sensors (void);
 void read_side_sensors (void);
 void read_all_sensors(void);

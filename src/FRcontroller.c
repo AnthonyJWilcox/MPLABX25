@@ -34,7 +34,7 @@ void FRcontroller ()
 	rot.en1 = rot.en0;			// offset n-1 = offset n
     steering.en2 = steering.en1;
     steering.en1 = steering.en0;
-    steering.en0 = steering_error();
+    steering.en0 = steering_error(); // error = left60-right60
     //printf("\r\n%f",steering.en0);
     steering.correction = (steering.en0 - steering.en1) * KPSTEER +
         (steering.en0 - 2*steering.en1 + steering.en2) * KDSTEER / DELTA_T; 
