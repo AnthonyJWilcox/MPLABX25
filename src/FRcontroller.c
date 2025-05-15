@@ -72,7 +72,7 @@ void FRcontroller ()
     // here I use a three point derivative rather than two point
     // i.e. en0 - 2en-1 + en-2   rather than en0 - en-1
 	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
-               (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T);
+               (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T) + kff(.001);
 	rot.correction = ((rot.en0 - rot.en1)* KPROT +
                (rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T); 
 
@@ -109,6 +109,17 @@ right_error = (sensor_reference[R60] - sensor_current[R60]);
     }
 	return error;
 }
+/******************************************************************************/
+float kff (float k)
+{
+    //(y=mx+c => y= 1.6x - 110);
+    // which is bias 110, gradient 1.6
+    // ignore bias for now
+    return (prf.desired_position * k);
+    //return (0);
+}
+
+
 /******************************************************************************/
 static int16_t range_limit (int16_t value, int16_t limit)
 {

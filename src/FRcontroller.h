@@ -12,3 +12,4 @@ void enable_pwm_right (void);
 void set_PWM_duty_right (int16_t duty);
 void enable_pwm_left (void);
 void set_PWM_duty_left (int16_t duty);
+float kff (float);
