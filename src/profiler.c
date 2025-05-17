@@ -49,7 +49,7 @@ void Profiler (void)
                 //new speed now known
         if (prf.d2go > prf.current_speed){
             prf.d2go -= prf.current_speed;
-            prf.desired_position += prf.current_speed;
+            prf.next_position += prf.current_speed;
         } else {
             // reached endpoint so reset for next profile
             prf.d2go = 0;

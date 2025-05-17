@@ -24,4 +24,5 @@ void copy_all_sensors_to_ref (void);
 void calibrate_sensors (void);
 
 void walls (void);
+int16_t steering_error (void);
 float  read_VBATT (void);

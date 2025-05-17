@@ -53,7 +53,7 @@ extern struct {
 extern struct {
     float target_speed, max_speed, end_speed;
     float current_speed,required_dec,set_acc;
-    float desired_position;
+    float next_position;
     float  d2go;
     int8_t direction, done;
 } prf;

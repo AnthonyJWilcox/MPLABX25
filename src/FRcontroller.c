@@ -34,13 +34,11 @@ void FRcontroller ()
 	rot.en1 = rot.en0;			// offset n-1 = offset n
     steering.en2 = steering.en1;
     steering.en1 = steering.en0;
+    // calculate steering correction PD controller
     steering.en0 = steering_error(); // error = left60-right60
-    //printf("\r\n%f",steering.en0);
     steering.correction = (steering.en0 - steering.en1) * KPSTEER +
         (steering.en0 - 2*steering.en1 + steering.en2) * KDSTEER / DELTA_T; 
-    //printf("\r\n%f",steering.correction);
     steering.correction = range_limit (steering.correction, MAXSTEER);
-    //printf("\r\n%d",(signed int)steering.correction);
 	// calculate mouse position
 	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
 	rot.current_position = (right.pulse_count - left.pulse_count)/2;
@@ -49,20 +47,20 @@ void FRcontroller ()
     // Steering correction only valid for case 0.
     switch (prf.direction) {
         case 0: // forward
-            fwd.en0 = prf.desired_position - fwd.current_position;
+            fwd.en0 = prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position - steering.correction;
             break;
         case 1:  //reverse
-            fwd.en0 = -prf.desired_position - fwd.current_position;
+            fwd.en0 = -prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
             break;           
         case 2:  // clockwise
             fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = prf.desired_position - rot.current_position;
+            rot.en0 = prf.next_position - rot.current_position;
             break;
         case 3:  //anticlockwise
             fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = -prf.desired_position - rot.current_position;
+            rot.en0 = -prf.next_position - rot.current_position;
             break;
         default:
             break;
@@ -72,7 +70,7 @@ void FRcontroller ()
     // here I use a three point derivative rather than two point
     // i.e. en0 - 2en-1 + en-2   rather than en0 - en-1
 	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
-               (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T) + kff(.001);
+               (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T);
 	rot.correction = ((rot.en0 - rot.en1)* KPROT +
                (rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T); 
 
@@ -86,40 +84,14 @@ void FRcontroller ()
     set_PWM_duty_right(right.duty);
 }
 /******************************************************************************/
-int16_t steering_error (void)
-{
-int16_t error = 0;
-int16_t right_error, left_error;
-
-read_all_sensors();
-walls();
-left_error = (sensor_reference[L60] - sensor_current[L60]);
-right_error = (sensor_reference[R60] - sensor_current[R60]);
-
-    if (wall.left && wall.right) {
-        error = left_error - right_error;
-    } else {
-        if (wall.left) {
-            error = 2* left_error;
-        } else {
-            if (wall.right) {
-                error = -2 * right_error;
-            }
-        }
-    }
-	return error;
-}
-/******************************************************************************/
 float kff (float k)
 {
     //(y=mx+c => y= 1.6x - 110);
     // which is bias 110, gradient 1.6
     // ignore bias for now
-    return (prf.desired_position * k);
+    return (prf.next_position * k);
     //return (0);
 }
-
-
 /******************************************************************************/
 static int16_t range_limit (int16_t value, int16_t limit)
 {
