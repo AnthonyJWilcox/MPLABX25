@@ -17,6 +17,7 @@ extern volatile uint16_t flash_rate;
 extern uint16_t sensor_reference[6], sensor_current[6];
 enum {L0,L60,L90,R90,R60,R0};
 enum {LEFT,RIGHT};
+enum dirn {FWD,REV,CW,ACW};
 
 extern uint16_t recordsize, memptr, memptrlimit, recordnum;
 extern const float PulsesPerCell;
@@ -36,6 +37,7 @@ extern const float KDROT;	// Derivative constant for rotational controller
 extern const float KPSTEER; // proportional constant for tracking controller
 extern const float KDSTEER; // Derivative constant for tracking controller
 extern const float MAXSTEER; // max steering correction
+extern const float KFF;
 //Controller variables
 extern struct {
 	float  en2,en1,en0;

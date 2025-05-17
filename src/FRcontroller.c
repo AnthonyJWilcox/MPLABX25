@@ -28,37 +28,39 @@ void FRcontroller ()
     left.pulse_count = POS2CNT;
     right.pulse_count = POS1CNT;
    // update past offsets where n = sample number
-	fwd.en2 = fwd.en1;			// offset n-2 = offset n-1
-	fwd.en1 = fwd.en0;			// offset n-1 = offset n
-	rot.en2 = rot.en1;			// offset n-2 = offset n-1
-	rot.en1 = rot.en0;			// offset n-1 = offset n
-    steering.en2 = steering.en1;
-    steering.en1 = steering.en0;
-    // calculate steering correction PD controller
-    steering.en0 = steering_error(); // error = left60-right60
-    steering.correction = (steering.en0 - steering.en1) * KPSTEER +
-        (steering.en0 - 2*steering.en1 + steering.en2) * KDSTEER / DELTA_T; 
-    steering.correction = range_limit (steering.correction, MAXSTEER);
+	fwd.en2 = fwd.en1;              // error n-2 = error n-1
+	fwd.en1 = fwd.en0;              // error n-1 = error n
+	rot.en2 = rot.en1;              // error n-2 = error n-1
+	rot.en1 = rot.en0;              // error n-1 = error n
+    steering.en2 = steering.en1;    // error n-2 = error n-1
+    steering.en1 = steering.en0;    // error n-1 = error n
+
 	// calculate mouse position
+    
+    
 	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
 	rot.current_position = (right.pulse_count - left.pulse_count)/2;
-    //set  mode = FWD,REV,CW,ACW
-    //
-    // Steering correction only valid for case 0.
+    // set  direction/mode = FWD,REV,CW,ACW
+    
     switch (prf.direction) {
-        case 0: // forward
+        case FWD: // Steering correction only valid for case FWD
+                  // calculate steering correction PD controller
+            steering.en0 = steering_error(); // error = left60-right60
+            steering.correction = (steering.en0-steering.en1)*KPSTEER +
+              (steering.en0-(2*steering.en1)+steering.en2)*KDSTEER/DELTA_T; 
+            steering.correction = range_limit (steering.correction, MAXSTEER);
             fwd.en0 = prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position - steering.correction;
             break;
-        case 1:  //reverse
+        case REV:  //reverse
             fwd.en0 = -prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
             break;           
-        case 2:  // clockwise
+        case CW:  // clockwise
             fwd.en0 = 0 - fwd.current_position;
             rot.en0 = prf.next_position - rot.current_position;
             break;
-        case 3:  //anticlockwise
+        case ACW:  //anticlockwise
             fwd.en0 = 0 - fwd.current_position;
             rot.en0 = -prf.next_position - rot.current_position;
             break;
@@ -82,15 +84,6 @@ void FRcontroller ()
     right.duty = range_limit(right.duty, MAXDUTY);
     set_PWM_duty_left(left.duty);
     set_PWM_duty_right(right.duty);
-}
-/******************************************************************************/
-float kff (float k)
-{
-    //(y=mx+c => y= 1.6x - 110);
-    // which is bias 110, gradient 1.6
-    // ignore bias for now
-    return (prf.next_position * k);
-    //return (0);
 }
 /******************************************************************************/
 static int16_t range_limit (int16_t value, int16_t limit)

@@ -41,7 +41,6 @@
 // Section: Main Entry Point
 // *****************************************************************************
 // *****************************************************************************
-enum dirn {FWD,REV,CW,ACW};
 
 int main ( void )
 {
@@ -65,7 +64,8 @@ int main ( void )
             if (tick) {
                 tick = false;
                 // move(d2go, dir,acc,maxspeed,endspeed)
-                Move(CELL*2 +MOUSE_OFFSET, FWD, 0.5, 0.5, 0);
+                // dir = FWD,REV,CW,ACW
+                Move(CELL*5 +MOUSE_OFFSET, CW, 0.5, 0.5, 0);
                 write_record();
                 if (prf.done) {
                         InitAll();

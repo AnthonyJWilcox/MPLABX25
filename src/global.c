@@ -11,6 +11,62 @@ volatile uint16_t flash_rate = 500;
 
 uint16_t sensor_reference[6], sensor_current[6];
 
+// FB = Feedback, FF = Feedforward, ST = Steering
+#define FB
+
+#ifdef FBSTFF
+    const float KPFWD = 1;	// proportional constant for forward controller
+    const float KDFWD = 0.001;	// Derivative constant for forward controller
+    const float KPROT = 1;	// proportional constant for rotational controller
+    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPSTEER = 1.5; // proportional constant for tracking controller
+    const float KDSTEER = .003; // Derivative constant for tracking controller
+    const float MAXSTEER = 100; // max steering correction
+    const float KFF = 0;
+#endif
+    
+#ifdef FBST
+    const float KPFWD = 1;	// proportional constant for forward controller
+    const float KDFWD = 0.001;	// Derivative constant for forward controller
+    const float KPROT = 1;	// proportional constant for rotational controller
+    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPSTEER = 1.5; // proportional constant for tracking controller
+    const float KDSTEER = .003; // Derivative constant for tracking controller
+    const float MAXSTEER = 100; // max steering correction
+    const float KFF = 0;
+#endif
+#ifdef FB
+    const float KPFWD = 1;	// proportional constant for forward controller
+    const float KDFWD = 0.001;	// Derivative constant for forward controller
+    const float KPROT = 1;	// proportional constant for rotational controller
+    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPSTEER = 0; // proportional constant for tracking controller
+    const float KDSTEER = 0; // Derivative constant for tracking controller
+    const float MAXSTEER = 100; // max steering correction
+    const float KFF = 0;
+#endif
+#ifdef FBFF
+    const float KPFWD = 1;	// proportional constant for forward controller
+    const float KDFWD = 0.001;	// Derivative constant for forward controller
+    const float KPROT = 1;	// proportional constant for rotational controller
+    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPSTEER = 0; // proportional constant for tracking controller
+    const float KDSTEER = 0; // Derivative constant for tracking controller
+    const float MAXSTEER = 100; // max steering correction
+    const float KFF = 0;    
+#endif
+
+#ifdef FF
+    const float KPFWD = 1;	// proportional constant for forward controller
+    const float KDFWD = 0.001;	// Derivative constant for forward controller
+    const float KPROT = 1;	// proportional constant for rotational controller
+    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPSTEER = 0; // proportional constant for tracking controller
+    const float KDSTEER = 0; // Derivative constant for tracking controller
+    const float MAXSTEER = 100; // max steering correction
+    const float KFF = 0;    
+#endif
+    
 /* maze and mouse constants
  * encoder res * quadrature * gearing = pulses per rev
  * PPR = = pulses/rev = 4096*4*4 = 65536 
@@ -21,19 +77,11 @@ uint16_t sensor_reference[6], sensor_current[6];
  * 
  * Wheel track = 72mm outside, 58mm inside
  * So assume 65mm centre ==> DEG90 = pi*D/4 = 51mm = 36414
-*/
-const float KPFWD = 1;	// proportional constant for forward controller
-const float KDFWD = 0.001;	// Derivative constant for forward controller
-const float KPROT = 1;	// proportional constant for rotational controller
-const float KDROT = 0.001;	// Derivative constant for rotational controller
-const float KPSTEER = 1.5; // proportional constant for tracking controller
-const float KDSTEER = .003; // Derivative constant for tracking controller
-const float MAXSTEER = 100; // max steering correction
-
+ */    
+ 
 const float PulsesPerCell = 128594;
 const float PulsesPerMM = 714; 
-const float DEG90 = 36414; // approx!! define after test.
-  
+const float DEG90 = 36414; // approx!! define after test.   
 // mouse backed up to wall gives 44mm from cell centre
 const float DELTA_T = 0.001 ;  // 1ms delta_t
 
