@@ -76,7 +76,7 @@ void FRcontroller ()
                (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T);
 	rot.correction = ((rot.en0 - rot.en1)* KPROT) +
                ((rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T)
-                - steering.correction; 
+                + steering.correction; 
 
 	// calculate the new duty - this is a signed value
     // the discrete form requires the error to be added to the previous duty

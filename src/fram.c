@@ -29,6 +29,7 @@ struct {
         uint16_t  L0;
         uint16_t  R0;
         float steering;
+        int16_t error;
 } dataq;
 /****************************************************************************/
 // this must match the structure contents
@@ -39,6 +40,7 @@ struct {
     dataq.R60 = sensor_current[R60];
     dataq.L0 = sensor_current[L0];
     dataq.R0 = sensor_current[R0];
+    dataq.error = steering.en0;
     dataq.steering = steering.correction;
 }
   
@@ -47,7 +49,7 @@ struct {
   
  static void print_header(void)
 {
-    printf("D2GO  L60  L0    R0   R60 Steering\r\n");
+    printf("D2GO  L60  L0    R0   R60 Correction Error\r\n");
 }
 /****************************************************************************/
 /* This function must be modified to match the record being transmitted.
@@ -55,8 +57,8 @@ struct {
  * more traditional types .... */
   static void print_record(void)
 {
-    printf("%f %d %d %d %d %f\r\n", pulses_to_m(dataq.d2go), dataq.L60,dataq.L0,
-            dataq.R0,dataq.R60, dataq.steering );
+    printf("%f %d %d %d %d %f %d\r\n", pulses_to_m(dataq.d2go), dataq.L60,dataq.L0,
+            dataq.R0,dataq.R60, dataq.steering , dataq.error);
 }
 /****************************************************************************/
 /* Enable FRAM write mode */
