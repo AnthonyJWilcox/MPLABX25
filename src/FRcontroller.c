@@ -50,31 +50,33 @@ void FRcontroller ()
               (steering.en0-(2*steering.en1)+steering.en2)*KDSTEER/DELTA_T; 
             steering.correction = range_limit (steering.correction, MAXSTEER);
             fwd.en0 = prf.next_position - fwd.current_position;
-            rot.en0 = 0 - rot.current_position - steering.correction;
+            rot.en0 = 0 - rot.current_position;
             break;
         case REV:  //reverse
             fwd.en0 = -prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
+            steering.correction = 0;  
             break;           
         case CW:  // clockwise
             fwd.en0 = 0 - fwd.current_position;
             rot.en0 = prf.next_position - rot.current_position;
+            steering.correction = 0;
             break;
         case ACW:  //anticlockwise
             fwd.en0 = 0 - fwd.current_position;
             rot.en0 = -prf.next_position - rot.current_position;
+            steering.correction = 0;
             break;
         default:
             break;
     }
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
-    // here I use a three point derivative rather than two point
-    // i.e. en0 - 2en-1 + en-2   rather than en0 - en-1
 	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
                (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T);
-	rot.correction = ((rot.en0 - rot.en1)* KPROT +
-               (rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T); 
+	rot.correction = ((rot.en0 - rot.en1)* KPROT) +
+               ((rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T)
+                - steering.correction; 
 
 	// calculate the new duty - this is a signed value
     // the discrete form requires the error to be added to the previous duty
