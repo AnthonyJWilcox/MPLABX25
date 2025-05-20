@@ -23,25 +23,17 @@
 // This structure is written to FRAM and
 // stores the retrieved record prior to printing to UART
 struct {
-        float d2go;
-        uint16_t  L60;
-        uint16_t  R60;
-        uint16_t  L0;
-        uint16_t  R0;
-        float steering;
-        int16_t error;
+    uint32_t lpos,rpos;
+    uint16_t lduty,rduty;
 } dataq;
 /****************************************************************************/
 // this must match the structure contents
   static void init_record(void)
 {
-    dataq.d2go = prf.d2go;
-    dataq.L60 = sensor_current[L60];
-    dataq.R60 = sensor_current[R60];
-    dataq.L0 = sensor_current[L0];
-    dataq.R0 = sensor_current[R0];
-    dataq.error = steering.en0;
-    dataq.steering = steering.correction;
+      dataq.lpos = left.pulse_count;
+      dataq.rpos = right.pulse_count;
+      dataq.lduty = left.duty;
+      dataq.rduty = right.duty;
 }
   
 /****************************************************************************/
@@ -49,7 +41,7 @@ struct {
   
  static void print_header(void)
 {
-    printf("D2GO  L60  L0    R0   R60 Correction Error\r\n");
+    printf("lpos   rpos   lduty   rduty\r\n");
 }
 /****************************************************************************/
 /* This function must be modified to match the record being transmitted.
@@ -57,8 +49,7 @@ struct {
  * more traditional types .... */
   static void print_record(void)
 {
-    printf("%f %d %d %d %d %f %d\r\n", pulses_to_m(dataq.d2go), dataq.L60,dataq.L0,
-            dataq.R0,dataq.R60, dataq.steering , dataq.error);
+    printf("%d %d %d %d \r\n", dataq.lpos,dataq.rpos,dataq.lduty,dataq.rduty);
 }
 /****************************************************************************/
 /* Enable FRAM write mode */

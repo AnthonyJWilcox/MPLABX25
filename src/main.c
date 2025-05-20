@@ -44,6 +44,7 @@
 
 int main ( void )
 {
+    uint16_t t=0;
     /* Initialise all modules */
     SYS_Initialize ( NULL );
     InitAll();
@@ -57,17 +58,19 @@ int main ( void )
     //LEFT LED asks for press of left button to start calibration
     //RIGHT LED indicates calibration done - ready to go 
         calibrate_sensors();
+        // input a step change = 20mm to FRcontroller KP fwd only
+        InitController();
+        prf.next_position = 15000;
         while ( true )
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */
             SYS_Tasks ( );
             if (tick) {
                 tick = false;
-                // move(d2go, dir,acc,maxspeed,endspeed)
-                // dir = FWD,REV,CW,ACW
-                Move(CELL*5 +MOUSE_OFFSET, FWD, 0.5, 0.5, 0);
+                t++;
+                FRcontroller();
                 write_record();
-                if (prf.done) {
+                if (t>1000) {
                         InitAll();
                         Halt();
                         while(true);
