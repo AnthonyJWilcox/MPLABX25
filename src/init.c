@@ -12,7 +12,7 @@ void InitPrphls (void)
 {
     float battery;
     battery = read_VBATT();  // read battery and halt if low voltage
-    printf("MENG is live .... Battery = %.2f volts\r\n",battery);
+    printf("YAMX2 is live .... Battery = %.2f volts\r\n",battery);
     flash_rate = 0; // show heart-beat
     initialise_timers();
     gyro_init();
