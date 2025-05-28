@@ -19,10 +19,14 @@
                     uint8_t * buffer,
                     uint8_t size);
    
+#define DUTY
+   
 /****************************************************************************/
 // This structure is written to FRAM and
 // stores the retrieved record prior to printing to UART
-struct {
+#ifdef STEERING 
+   
+   struct {
         float d2go;
         uint16_t  L60;
         uint16_t  R60;
@@ -60,7 +64,86 @@ struct {
     printf("%f %d %d %d %d %f %d\r\n", pulses_to_m(dataq.d2go), dataq.L60,dataq.L0,
             dataq.R0,dataq.R60, dataq.steering , dataq.error);
 }
+  
+#endif
 /****************************************************************************/
+  #ifdef PROFILE 
+   
+   struct {
+        float set_speed;
+        float fwd_position;
+        float rot_position;        
+} dataq;
+/****************************************************************************/
+// this must match the structure contents
+  static void init_record(void)
+{
+    dataq.set_speed = prf.current_speed;
+    dataq.fwd_position = fwd.current_position;
+    dataq.rot_position  = rot.current_position;
+}
+  
+/****************************************************************************/
+// The 'print...' functions are used by upload() to print to terminal  
+  
+ static void print_header(void)
+{
+     printf("set_speed fwd_position rot_position\r\n");
+}
+/****************************************************************************/
+/* This function must be modified to match the record being transmitted.
+ * typically printf() does not support uintx_t types so have to cast to the
+ * more traditional types .... */
+  static void print_record(void)
+{
+      printf("%d %d %d\r\n", (int32_t)dataq.set_speed, 
+              (int32_t)dataq.fwd_position, 
+              (int32_t)dataq.rot_position);
+}
+  
+#endif
+/****************************************************************************/
+ #ifdef DUTY 
+   
+   struct {
+        float set_speed;
+        float fwd_position;
+        float rot_position; 
+        int16_t left_duty;
+        int16_t right_duty;
+} dataq;
+/****************************************************************************/
+// this must match the structure contents
+  static void init_record(void)
+{
+    dataq.set_speed = prf.current_speed;
+    dataq.fwd_position = fwd.current_position;
+    dataq.rot_position  = rot.current_position;
+    dataq.left_duty = left.duty;
+    dataq.right_duty = right.duty;
+}
+  
+/****************************************************************************/
+// The 'print...' functions are used by upload() to print to terminal  
+  
+ static void print_header(void)
+{
+     printf("set_speed fwd_position rot_position left_duty right_duty\r\n");
+}
+/****************************************************************************/
+/* This function must be modified to match the record being transmitted.
+ * typically printf() does not support uintx_t types so have to cast to the
+ * more traditional types .... */
+  static void print_record(void)
+{
+      printf("%d %d %d %d %d\r\n", (int32_t)dataq.set_speed, 
+              (int32_t)dataq.fwd_position, 
+              (int32_t)dataq.rot_position,
+              dataq.left_duty, dataq.right_duty);
+}
+  
+#endif
+/****************************************************************************/  
 /* Enable FRAM write mode */
   static void fram_write_enable(void)
 {

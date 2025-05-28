@@ -17,7 +17,7 @@ int16_t steering_error (void);
 /*****************************************************************************/
 void InitController (void)
 {
-    //initialise global variables for controller and profiler
+    //initialise global variables for controller
     fwd.en1 = fwd.en0 = 0;
     rot.en1 = rot.en0 = 0;
     steering.en1 = steering.en0 = 0;
@@ -31,7 +31,7 @@ void FRcontroller ()
 	fwd.en1 = fwd.en0;              // error n-1 = error n
 	rot.en1 = rot.en0;              // error n-1 = error n
     steering.en1 = steering.en0;    // error n-1 = error n
-
+    
 	// calculate mouse position
     
     
@@ -69,8 +69,9 @@ void FRcontroller ()
     }
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
-	fwd.correction = fwd.en0* KPFWD +
-               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T;
+	fwd.correction = fwd.en0 * KFF + fwd.en0* KPFWD + 
+               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T
+                + ;
 	rot.correction = rot.en0* KPROT +
                (rot.en0 - rot.en1) * KDROT / DELTA_T
                 + steering.correction; 

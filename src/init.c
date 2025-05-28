@@ -31,5 +31,6 @@ void InitAll(void)
     flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();
+    prf.current_speed = 0; // must be initialised to 0 from reset
 }
 // *****************************************************************************

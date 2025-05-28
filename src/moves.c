@@ -17,7 +17,7 @@ static uint8_t state=0;
             // initialise the profiler
             // passed parameters are real units - mm, mm/s etc so ..
             // convert to mouse units
-            prf.current_speed = prf.end_speed;
+            // prf.current_speed = prf.end_speed;
             prf.d2go = m_to_pulses(d2go);		
             prf.max_speed = mps_to_ppdt(maxspd);			
             prf.target_speed = prf.max_speed;	
