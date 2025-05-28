@@ -23,7 +23,7 @@ void enable_PWM_right (void)
     OCMP4_Enable ();   
 }
 // *****************************************************************************
-// duty is in range -599 to +599
+// duty is in range -299 to +299
 void set_PWM_duty_right (int16_t duty)
 {
     if (duty <= 0)    // duty negative i.e. reverse
