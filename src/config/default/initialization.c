@@ -225,9 +225,9 @@ void SYS_Initialize ( void* data )
 
     TMR4_Initialize();
 
-    QEI2_Initialize();
-
 	UART1_Initialize();
+
+    QEI2_Initialize();
 
     TMR2_Initialize();
 

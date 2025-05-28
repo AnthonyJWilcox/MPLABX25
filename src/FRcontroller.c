@@ -18,9 +18,9 @@ int16_t steering_error (void);
 void InitController (void)
 {
     //initialise global variables for controller and profiler
-    fwd.en2 = fwd.en1 = fwd.en0 = 0;
-    rot.en2 = rot.en1 = rot.en0 = 0;
-    steering.en2 = steering.en1 = steering.en0 = 0;
+    fwd.en1 = fwd.en0 = 0;
+    rot.en1 = rot.en0 = 0;
+    steering.en1 = steering.en0 = 0;
 }
 /*****************************************************************************/
 void FRcontroller ()
@@ -28,11 +28,8 @@ void FRcontroller ()
     left.pulse_count = POS2CNT;
     right.pulse_count = POS1CNT;
    // update past offsets where n = sample number
-	fwd.en2 = fwd.en1;              // error n-2 = error n-1
 	fwd.en1 = fwd.en0;              // error n-1 = error n
-	rot.en2 = rot.en1;              // error n-2 = error n-1
 	rot.en1 = rot.en0;              // error n-1 = error n
-    steering.en2 = steering.en1;    // error n-2 = error n-1
     steering.en1 = steering.en0;    // error n-1 = error n
 
 	// calculate mouse position
@@ -46,8 +43,8 @@ void FRcontroller ()
         case FWD: // Steering correction only valid for case FWD
                   // calculate steering correction PD controller
             steering.en0 = steering_error(); // error = left60-right60
-            steering.correction = (steering.en0-steering.en1)*KPSTEER +
-              (steering.en0-(2*steering.en1)+steering.en2)*KDSTEER/DELTA_T; 
+            steering.correction = steering.en0*KPSTEER +
+              (steering.en0 - steering.en1)*KDSTEER/DELTA_T; 
             steering.correction = range_limit (steering.correction, MAXSTEER);
             fwd.en0 = prf.next_position - fwd.current_position;
             rot.en0 = 0 - rot.current_position;
@@ -72,16 +69,16 @@ void FRcontroller ()
     }
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
-	fwd.correction = ((fwd.en0 - fwd.en1)* KPFWD +
-               (fwd.en0 - 2*fwd.en1 + fwd.en2) * KDFWD / DELTA_T);
-	rot.correction = ((rot.en0 - rot.en1)* KPROT) +
-               ((rot.en0 - 2*rot.en1 + rot.en2) * KDROT / DELTA_T)
+	fwd.correction = fwd.en0* KPFWD +
+               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T;
+	rot.correction = rot.en0* KPROT +
+               (rot.en0 - rot.en1) * KDROT / DELTA_T
                 + steering.correction; 
 
 	// calculate the new duty - this is a signed value
     // the discrete form requires the error to be added to the previous duty
-	left.duty = left.duty + ((uint16_t) (fwd.correction - rot.correction ));
-	right.duty = right.duty + ((uint16_t) (fwd.correction + rot.correction));
+	left.duty = ((uint16_t) (fwd.correction - rot.correction ));
+	right.duty = ((uint16_t) (fwd.correction + rot.correction));
     left.duty = range_limit(left.duty, MAXDUTY);
     right.duty = range_limit(right.duty, MAXDUTY);
     set_PWM_duty_left(left.duty);

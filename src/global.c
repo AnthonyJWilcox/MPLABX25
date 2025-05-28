@@ -91,7 +91,7 @@ const float MOUSE_OFFSET = 0.044;
 
 
 struct {
-	float  en2,en1,en0;
+	float  en1,en0;
 	float  correction;
     float offset;
     float current_position;
@@ -106,7 +106,7 @@ struct {
 } prf;
     
 struct {
-    float  en2,en1,en0;
+    float  en1,en0;
 	float  correction;
 } steering;
 

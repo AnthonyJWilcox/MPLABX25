@@ -61,8 +61,8 @@
 #include "peripheral/i2c/master/plib_i2c2_master.h"
 #include "peripheral/adchs/plib_adchs.h"
 #include "peripheral/tmr/plib_tmr4.h"
-#include "peripheral/qei/plib_qei2.h"
 #include "peripheral/uart/plib_uart1.h"
+#include "peripheral/qei/plib_qei2.h"
 #include "peripheral/tmr/plib_tmr2.h"
 #include "peripheral/spi/spi_master/plib_spi2_master.h"
 

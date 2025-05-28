@@ -40,7 +40,7 @@ extern const float MAXSTEER; // max steering correction
 extern const float KFF;
 //Controller variables
 extern struct {
-	float  en2,en1,en0;
+	float  en1,en0;
 	float  correction;
     float current_position;
 } fwd,rot;
@@ -62,7 +62,7 @@ extern struct {
 
 // tracking controller (if required))
 extern struct {
-    float  en2,en1,en0;
+    float  en1,en0;
     float  correction;
 } steering;
 

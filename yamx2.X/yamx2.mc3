@@ -4660,7 +4660,7 @@
         &lt;ElementPosition dnOrder=&quot;10&quot; id=&quot;qei2&quot; x=&quot;338&quot; y=&quot;193&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;11&quot; id=&quot;spi2&quot; x=&quot;20&quot; y=&quot;278&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;12&quot; id=&quot;stdio&quot; x=&quot;165&quot; y=&quot;414&quot;/&gt;
-        &lt;ElementPosition dnOrder=&quot;13&quot; id=&quot;tmr2&quot; x=&quot;20&quot; y=&quot;207&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;13&quot; id=&quot;tmr2&quot; x=&quot;21&quot; y=&quot;207&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;14&quot; id=&quot;tmr4&quot; x=&quot;19&quot; y=&quot;137&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;15&quot; id=&quot;uart1&quot; x=&quot;12&quot; y=&quot;424&quot;/&gt;
       &lt;/ElementPositions&gt;
@@ -10204,7 +10204,7 @@
       &lt;/Long&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;599&quot;/&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;299&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -10292,7 +10292,7 @@
       &lt;/Float&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;User dnOrder=&quot;0&quot; value=&quot;10.0&quot;/&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;5.0&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -11181,7 +11181,7 @@
    <generatedFileHashHistoryMap class="java.util.TreeMap">
       <entry>
          <file>..\src\config\default\definitions.h</file>
-         <hash>d9c8343141ab9674dd3423044988159523f6ae7ba3cf7f2e965018e8cb0d1604</hash>
+         <hash>9806644665cd7ffad3563ec1d5541b4bb1c636d17817877ea4b7de94c4f1f7bf</hash>
       </entry>
       <entry>
          <file>..\src\config\default\device.h</file>
@@ -11193,7 +11193,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\initialization.c</file>
-         <hash>f3b2d38cb242735c2da731a22c338f6969cd73c234138c42a76d65581206c74b</hash>
+         <hash>c954ec1fdc94557a1c63eeeac72d03e7ccd7628885fe910d2ba54694f98b83db</hash>
       </entry>
       <entry>
          <file>..\src\config\default\interrupts.c</file>
@@ -11341,7 +11341,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.c</file>
-         <hash>8824c5705ece8ec8eec31befc8061ed5ebeb50f7c6f90c5d586f5e695fb65d6e</hash>
+         <hash>5a279ab3b6682141c5e479530c720c2240faf72e92a96cbadffc322ee974863d</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.h</file>
