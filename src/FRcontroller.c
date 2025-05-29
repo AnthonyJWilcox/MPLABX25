@@ -70,8 +70,7 @@ void FRcontroller ()
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
 	fwd.correction = fwd.en0 * KFF + fwd.en0* KPFWD + 
-               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T
-                + ;
+               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T;
 	rot.correction = rot.en0* KPROT +
                (rot.en0 - rot.en1) * KDROT / DELTA_T
                 + steering.correction; 
