@@ -172,9 +172,9 @@
         <itemPath>../src/sensor.c</itemPath>
         <itemPath>../src/debug.c</itemPath>
       </logicalFolder>
-      <itemPath>../src/main.c</itemPath>
       <itemPath>../src/global.c</itemPath>
       <itemPath>../src/units.c</itemPath>
+      <itemPath>../src/main.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

@@ -19,8 +19,6 @@
 // Section: Main Entry Point
 // *****************************************************************************
 // *****************************************************************************
-enum dirn {FWD,REV,CW,ACW};
-
 int main ( void )
 {
 
@@ -38,10 +36,11 @@ uint16_t t;
     } else {
     //LEFT LED asks for press of left button to start calibration
     //RIGHT LED indicates calibration done - ready to go 
-        
+        CORETIMER_DelayMs(1000);
         t = 0;
         POS2CNT = 0;
-        set_PWM_duty_left (350);
+        set_PWM_duty_left (75);
+        set_PWM_duty_right(75);
         do 
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */
@@ -51,7 +50,7 @@ uint16_t t;
                 t++;
                 write_record();
             }
-        } while (t<5000);
+        } while (t<2000);
         InitAll();
         Halt();
     }

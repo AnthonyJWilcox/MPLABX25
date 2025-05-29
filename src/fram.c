@@ -19,7 +19,7 @@
                     uint8_t * buffer,
                     uint8_t size);
    
-#define DUTY
+#define PROFILE
    
 /****************************************************************************/
 // This structure is written to FRAM and
@@ -99,6 +99,38 @@
       printf("%d %d %d\r\n", (int32_t)dataq.set_speed, 
               (int32_t)dataq.fwd_position, 
               (int32_t)dataq.rot_position);
+}
+  
+#endif
+/****************************************************************************/
+  #ifdef SPEEDTEST 
+   
+   struct {
+        int32_t leftpos;
+        int32_t rightpos;       
+} dataq;
+/****************************************************************************/
+// this must match the structure contents
+  static void init_record(void)
+{
+    dataq.leftpos = POS2CNT;
+    dataq.rightpos = POS1CNT;
+}
+  
+/****************************************************************************/
+// The 'print...' functions are used by upload() to print to terminal  
+  
+ static void print_header(void)
+{
+     printf("leftpos rightpos\r\n");
+}
+/****************************************************************************/
+/* This function must be modified to match the record being transmitted.
+ * typically printf() does not support uintx_t types so have to cast to the
+ * more traditional types .... */
+  static void print_record(void)
+{
+      printf("%d %d \r\n", dataq.leftpos,dataq.rightpos);
 }
   
 #endif
