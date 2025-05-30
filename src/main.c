@@ -57,6 +57,7 @@ int main ( void )
     //LEFT LED asks for press of left button to start calibration
     //RIGHT LED indicates calibration done - ready to go 
         calibrate_sensors();
+        POS1CNT=POS2CNT=0;
         while ( true )
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */

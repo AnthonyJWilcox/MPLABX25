@@ -12,7 +12,7 @@ volatile uint16_t flash_rate = 500;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
-#define FF
+#define FBFF
 
 #ifdef FBSTFF
     const float KPFWD = .5;	// proportional constant for forward controller
@@ -22,7 +22,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 1.5; // proportional constant for tracking controller
     const float KDSTEER = .003; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float KFF = 0;
+    const float BIAS = 60;
+    const float SPEED_FF = 0.031;
+    const float ACC_FF = 0.036;
 #endif
     
 #ifdef FBST
@@ -33,7 +35,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 5; // proportional constant for tracking controller
     const float KDSTEER = .05; // Derivative constant for tracking controller
     const float MAXSTEER = 1000; // max steering correction
-    const float KFF = 0;
+    const float BIAS = 60;
+    const float SPEED_FF = 0;
+    const float ACC_FF = 0;    
 #endif
 #ifdef FB
     const float KPFWD = 0.5;	// proportional constant for forward controller
@@ -43,7 +47,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float KFF = 0;
+    const float BIAS = 60;
+    const float SPEED_FF = 0;
+    const float ACC_FF = 0;
 #endif
 #ifdef FBFF
     const float KPFWD = 0.5;	// proportional constant for forward controller
@@ -53,8 +59,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float KFF = 0.05;    
-    const float BIAS = 70;
+    const float BIAS = 60;
+    const float SPEED_FF = 0.031;
+    const float ACC_FF = 0.036;
 #endif
 
 #ifdef FF
