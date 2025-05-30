@@ -60,7 +60,7 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
     const float BIAS = 60;
-    const float SPEED_FF = 0.031;
+    const float SPEED_FF = 0.036;
     const float ACC_FF = 0.036;
 #endif
 
@@ -73,7 +73,7 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
     const float BIAS = 60;
-    const float SPEED_FF = 0.031;
+    const float SPEED_FF = 0.036;
     const float ACC_FF = 0.036;
     ;    
 #endif
