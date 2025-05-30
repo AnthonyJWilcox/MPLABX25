@@ -72,7 +72,8 @@
    struct {
         float set_speed;
         float fwd_position;
-        float rot_position;        
+        float rot_position;
+        float ff,pd;         
 } dataq;
 /****************************************************************************/
 // this must match the structure contents
@@ -81,6 +82,8 @@
     dataq.set_speed = prf.current_speed;
     dataq.fwd_position = fwd.current_position;
     dataq.rot_position  = rot.current_position;
+    dataq.ff = fwd.ff;
+    dataq.pd = fwd.pd;
 }
   
 /****************************************************************************/
@@ -88,7 +91,7 @@
   
  static void print_header(void)
 {
-     printf("set_speed fwd_position rot_position\r\n");
+     printf("set_speed fwd_position rot_position fwdff  fwdpd\r\n");
 }
 /****************************************************************************/
 /* This function must be modified to match the record being transmitted.
@@ -96,9 +99,11 @@
  * more traditional types .... */
   static void print_record(void)
 {
-      printf("%d %d %d\r\n", (int32_t)dataq.set_speed, 
+      printf("%d %d %d %d %d\r\n", (int32_t)dataq.set_speed, 
               (int32_t)dataq.fwd_position, 
-              (int32_t)dataq.rot_position);
+              (int32_t)dataq.rot_position,
+              (int32_t) dataq.ff, 
+              (int32_t) dataq.pd);
 }
   
 #endif

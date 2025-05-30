@@ -37,12 +37,15 @@ extern const float KDROT;	// Derivative constant for rotational controller
 extern const float KPSTEER; // proportional constant for tracking controller
 extern const float KDSTEER; // Derivative constant for tracking controller
 extern const float MAXSTEER; // max steering correction
-extern const float KFF;
+extern const float BIAS;
+extern const float SPEED_FF;
+extern const float ACC_FF;
 //Controller variables
 extern struct {
 	float  en1,en0;
 	float  correction;
     float current_position;
+    float pd,ff;
 } fwd,rot;
 
 // Controller variables

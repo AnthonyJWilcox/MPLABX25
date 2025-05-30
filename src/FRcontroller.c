@@ -12,6 +12,7 @@
 // desired positions set by profiler, which initialises the structures fwd, rot
 
 static int16_t range_limit (int16_t duty, int16_t limit);
+static float feedforward (float speed );
 int16_t steering_error (void);
 
 /*****************************************************************************/
@@ -21,6 +22,8 @@ void InitController (void)
     fwd.en1 = fwd.en0 = 0;
     rot.en1 = rot.en0 = 0;
     steering.en1 = steering.en0 = 0;
+    fwd.ff = 0;
+    fwd.pd = 0;
 }
 /*****************************************************************************/
 void FRcontroller ()
@@ -69,12 +72,14 @@ void FRcontroller ()
     }
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
-	fwd.correction = fwd.en0 * KFF + fwd.en0* KPFWD + 
+    fwd.pd = fwd.en0* KPFWD + 
                (fwd.en0 - fwd.en1) * KDFWD / DELTA_T;
+    fwd.ff = feedforward (prf.current_speed);
+	fwd.correction = fwd.ff + fwd.pd;
 	rot.correction = rot.en0* KPROT +
                (rot.en0 - rot.en1) * KDROT / DELTA_T
                 + steering.correction; 
-
+ 
 	// calculate the new duty - this is a signed value
     // the discrete form requires the error to be added to the previous duty
 	left.duty = ((uint16_t) (fwd.correction - rot.correction ));
@@ -95,5 +100,24 @@ static int16_t range_limit (int16_t value, int16_t limit)
         }
     }
     return value;
+}
+/******************************************************************************/
+static float feedforward (float speed )
+{
+    static float oldspeed=0;
+    float ff,acc,accff;
+    ff= (speed*SPEED_FF);
+    if (speed >0){
+        ff += BIAS;
+    } else {
+        if (speed <0) {
+            ff -= BIAS;
+        }
+    }
+    acc = (speed - oldspeed) * 1000;
+    oldspeed = speed;
+    accff = acc*ACC_FF;
+    ff += accff;
+    return ff;
 }
 /******************************************************************************/

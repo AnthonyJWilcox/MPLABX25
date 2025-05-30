@@ -12,7 +12,7 @@ volatile uint16_t flash_rate = 500;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
-#define FB
+#define FF
 
 #ifdef FBSTFF
     const float KPFWD = .5;	// proportional constant for forward controller
@@ -53,7 +53,8 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float KFF = 0.5;    
+    const float KFF = 0.05;    
+    const float BIAS = 70;
 #endif
 
 #ifdef FF
@@ -64,7 +65,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float KFF = 0.5
+    const float BIAS = 60;
+    const float SPEED_FF = 0.031;
+    const float ACC_FF = 0.036;
     ;    
 #endif
     
@@ -96,6 +99,7 @@ struct {
 	float  correction;
     float offset;
     float current_position;
+    float pd,ff;
 } fwd,rot;
 
 struct {
