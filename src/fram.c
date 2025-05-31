@@ -80,8 +80,8 @@
   static void init_record(void)
 {
     dataq.set_speed = prf.current_speed;
-    dataq.fwd_position = fwd.current_position;
-    dataq.rot_position  = rot.current_position;
+    dataq.fwd_position = fwd.measured_position;
+    dataq.rot_position  = rot.measured_position;
     dataq.ff = fwd.ff;
     dataq.pd = fwd.pd;
 }

@@ -13,7 +13,7 @@
 
 extern volatile uint8_t tick, flash;
 extern volatile uint16_t flash_rate;
-
+extern uint8_t direction;
 extern uint16_t sensor_reference[6], sensor_current[6];
 enum {L0,L60,L90,R90,R60,R0};
 enum {LEFT,RIGHT};
@@ -44,7 +44,8 @@ extern const float ACC_FF;
 extern struct {
 	float  en1,en0;
 	float  correction;
-    float current_position;
+    float measured_position;
+    int8_t direction;
     float pd,ff;
 } fwd,rot;
 
@@ -58,9 +59,9 @@ extern struct {
 extern struct {
     float target_speed, max_speed, end_speed;
     float current_speed,required_dec,set_acc;
-    float next_position;
+    float desired_position;
     float  d2go;
-    int8_t direction, done;
+    int8_t done;
 } prf;
 
 // tracking controller (if required))

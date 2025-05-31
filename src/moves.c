@@ -13,18 +13,16 @@ void Move (float d2go, int8_t dir, float acc,
 static uint8_t state=0;
     switch (state) {
         case 0: // initialise controller variables
-            InitController();                
+            InitController(dir);                
             // initialise the profiler
             // passed parameters are real units - mm, mm/s etc so ..
             // convert to mouse units
-            // prf.current_speed = prf.end_speed;
             prf.d2go = m_to_pulses(d2go);		
             prf.max_speed = mps_to_ppdt(maxspd);			
             prf.target_speed = prf.max_speed;	
             prf.end_speed = mps_to_ppdt(endspd) ;			
             prf.set_acc = mps2_to_ppdt2(acc);                  
             prf.done = false;                   // enable move
-            prf.direction = dir;
             state = 1;              // ....
             break;                  // ....
         case 1: /* Call profiler every dt */

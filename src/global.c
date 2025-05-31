@@ -8,7 +8,7 @@
 
 volatile uint8_t tick = false, flash = false;
 volatile uint16_t flash_rate = 500;
-
+uint8_t direction;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
@@ -105,16 +105,17 @@ struct {
 	float  en1,en0;
 	float  correction;
     float offset;
-    float current_position;
+    float measured_position;
+    int8_t direction;
     float pd,ff;
 } fwd,rot;
 
 struct {
     float target_speed, max_speed, end_speed;
     float current_speed,required_dec,set_acc;
-    float next_position;
+    float desired_position;
     float  d2go;
-    int8_t direction, done;
+    int8_t done;
 } prf;
     
 struct {

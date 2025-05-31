@@ -16,7 +16,7 @@ static float feedforward (float speed );
 int16_t steering_error (void);
 
 /*****************************************************************************/
-void InitController (void)
+void InitController (uint8_t dir)
 {
     //initialise global variables for controller
     fwd.en1 = fwd.en0 = 0;
@@ -24,6 +24,7 @@ void InitController (void)
     steering.en1 = steering.en0 = 0;
     fwd.ff = 0;
     fwd.pd = 0;
+    direction = dir;
 }
 /*****************************************************************************/
 void FRcontroller ()
@@ -38,33 +39,33 @@ void FRcontroller ()
 	// calculate mouse position
     
     
-	fwd.current_position = (right.pulse_count + left.pulse_count)/2;
-	rot.current_position = (right.pulse_count - left.pulse_count)/2;
+	fwd.measured_position = (right.pulse_count + left.pulse_count)/2;
+	rot.measured_position = (right.pulse_count - left.pulse_count)/2;
     // set  direction/mode = FWD,REV,CW,ACW
     
-    switch (prf.direction) {
+    switch (direction) {
         case FWD: // Steering correction only valid for case FWD
                   // calculate steering correction PD controller
             steering.en0 = steering_error(); // error = left60-right60
             steering.correction = steering.en0*KPSTEER +
               (steering.en0 - steering.en1)*KDSTEER/DELTA_T; 
             steering.correction = range_limit (steering.correction, MAXSTEER);
-            fwd.en0 = prf.next_position - fwd.current_position;
-            rot.en0 = 0 - rot.current_position;
+            fwd.en0 = prf.desired_position - fwd.measured_position;
+            rot.en0 = 0 - rot.measured_position;
             break;
         case REV:  //reverse
-            fwd.en0 = -prf.next_position - fwd.current_position;
-            rot.en0 = 0 - rot.current_position;
+            fwd.en0 = -prf.desired_position - fwd.measured_position;
+            rot.en0 = 0 - rot.measured_position;
             steering.correction = 0;  
             break;           
         case CW:  // clockwise
-            fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = prf.next_position - rot.current_position;
+            fwd.en0 = 0 - fwd.measured_position;
+            rot.en0 = prf.desired_position - rot.measured_position;
             steering.correction = 0;
             break;
         case ACW:  //anticlockwise
-            fwd.en0 = 0 - fwd.current_position;
-            rot.en0 = -prf.next_position - rot.current_position;
+            fwd.en0 = 0 - fwd.measured_position;
+            rot.en0 = -prf.desired_position - rot.measured_position;
             steering.correction = 0;
             break;
         default:
