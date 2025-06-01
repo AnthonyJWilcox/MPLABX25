@@ -48,7 +48,7 @@ extern struct {
 
 // Controller variables
 extern struct {
-	int32_t position;
+	int32_t pulse_count;
 	int16_t duty;
 } left,right;
 

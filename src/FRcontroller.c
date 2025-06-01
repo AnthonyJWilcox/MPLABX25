@@ -34,11 +34,11 @@ void FRcontroller (uint8_t direction)
 	rot.en1 = rot.en0;              // error n-1 = error n
     steering.en1 = steering.en0;    // error n-1 = error n
 	// calculate mouse position
-    left.position = pulses_to_mm(POS2CNT);
-    right.position = pulses_to_mm(POS1CNT);
+    left.pulse_count = pulses_to_mm(POS2CNT);
+    right.pulse_count = pulses_to_mm(POS1CNT);
     // combine left and right to give forward/rotation
-	fwd.measured_position = (right.position + left.position)/2;
-	rot.measured_position = (right.position - left.position)/2;
+	fwd.measured_position = (right.pulse_count + left.pulse_count)/2;
+	rot.measured_position = (right.pulse_count - left.pulse_count)/2;
     // set  direction/mode = FWD,REV,CW,ACW
     switch (direction) {
         case FWD: // Steering correction only valid for case FWD

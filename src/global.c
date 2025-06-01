@@ -129,7 +129,7 @@ struct {
 
 // Controller variables
 struct {
-	uint32_t position;
+	int32_t pulse_count;
     int16_t duty;
 } left,right;
 
