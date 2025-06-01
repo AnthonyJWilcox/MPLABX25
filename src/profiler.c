@@ -15,6 +15,7 @@
 /******************************************************************************/
 void InitProfiler(float d2go, float acc, float maxspd, float endspd)
 {
+    // DELTA_T since speeds are in mm/s  not mm/dt
     prf.d2go = d2go;		
     prf.max_speed = maxspd*DELTA_T;			
     prf.target_speed = maxspd * DELTA_T;	

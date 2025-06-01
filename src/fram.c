@@ -79,7 +79,7 @@
 // this must match the structure contents
   static void init_record(void)
 {
-    dataq.set_speed = prf.current_speed;
+    dataq.set_speed = prf.current_speed * NDELTA_T;
     dataq.fwd_position = fwd.measured_position;
     dataq.rot_position  = rot.measured_position;
     dataq.ff = fwd.ff;
