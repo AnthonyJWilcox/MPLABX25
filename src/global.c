@@ -91,10 +91,10 @@ uint16_t sensor_reference[6], sensor_current[6];
  */    
  
 const float PulsesPerMM = 714;   
-// mouse backed up to wall gives 44mm from cell centre
-const float DELTA_T = 0.001 ;  // 1ms delta_t
+const float DELTA_T = 0.001 ;  // 1ms sample time
+const float NDELTA_T = 1000 ; //inverse of sample time
 
-// maze/mouse mm
+// maze/mouse mm  - mouse backed up to wall gives 44mm from cell centre
 const float CELL = 180;
 const float START_OFFSET = 44;
 

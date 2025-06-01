@@ -21,7 +21,8 @@ enum dirn {FWD,REV,CW,ACW};
 
 extern uint16_t recordsize, memptr, memptrlimit, recordnum;
 extern const float PulsesPerMM;
-extern const float DELTA_T;
+extern const float DELTA_T;  // sample time, dt
+extern const float NDELTA_T; // inverse of sample time, 1/dt
 
 // maze/mouse real units
 extern const float CELL;

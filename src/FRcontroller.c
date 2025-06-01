@@ -46,7 +46,7 @@ void FRcontroller ()
                   // calculate steering correction PD controller
             steering.en0 = steering_error(); // error = left60-right60
             steering.correction = steering.en0*KPSTEER +
-              (steering.en0 - steering.en1)*KDSTEER/DELTA_T; 
+              (steering.en0 - steering.en1)*KDSTEER*NDELTA_T; 
             steering.correction = range_limit (steering.correction, MAXSTEER);
             fwd.en0 = prf.desired_position - fwd.measured_position;
             rot.en0 = 0 - rot.measured_position;
@@ -72,11 +72,11 @@ void FRcontroller ()
 	// calculate forward and rotational correction components
     // remember to use delta_e / delta_t for derivative
     fwd.pd = fwd.en0* KPFWD + 
-               (fwd.en0 - fwd.en1) * KDFWD / DELTA_T;
+               (fwd.en0 - fwd.en1) * KDFWD * NDELTA_T;
     fwd.ff = feedforward (prf.current_speed);
 	fwd.correction = fwd.ff + fwd.pd;
 	rot.correction = rot.en0* KPROT +
-               (rot.en0 - rot.en1) * KDROT / DELTA_T
+               (rot.en0 - rot.en1) * KDROT * NDELTA_T
                 + steering.correction; 
  
 	// calculate the new duty - this is a signed value
