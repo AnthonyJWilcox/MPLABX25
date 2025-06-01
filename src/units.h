@@ -6,6 +6,6 @@
  */
 #include "definitions.h"
 
-int32_t pulses_to_mm (int32_t );  //and the inverse
+float pulses_to_mm (float);  //and the inverse
 
 

@@ -51,16 +51,16 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float ACC_FF = 0;
 #endif
 #ifdef FBFF
-    const float KPFWD = 0.5;	// proportional constant for forward controller
-    const float KDFWD = 0.001;	// Derivative constant for forward controller
-    const float KPROT = 0.5;	// proportional constant for rotational controller
-    const float KDROT = 0.001;	// Derivative constant for rotational controller
+    const float KPFWD = 350;	// proportional constant for forward controller
+    const float KDFWD = 0.7;	// Derivative constant for forward controller
+    const float KPROT = 350;	// proportional constant for rotational controller
+    const float KDROT = .7;	// Derivative constant for rotational controller
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
     const float BIAS = 60;
-    const float SPEED_FF = 0.036;
-    const float ACC_FF = 0.036;
+    const float SPEED_FF = 25;
+    const float ACC_FF =25;
 #endif
 
 #ifdef FF

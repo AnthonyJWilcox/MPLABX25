@@ -5,7 +5,7 @@
 #include "definitions.h"
 #include "global.h"
 
-int32_t pulses_to_mm (int32_t pulses)
+float pulses_to_mm (float pulses)
 {
     return (pulses/PulsesPerMM);  // PPMM is pulses per mm   
 }

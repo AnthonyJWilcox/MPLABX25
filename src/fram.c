@@ -99,12 +99,12 @@
  * more traditional types .... */
   static void print_record(void)
 {
-      printf("%d %d %d %d %d\r\n", 
-              (int32_t)dataq.set_speed, 
-              (int32_t)dataq.fwd_position, 
-              (int32_t)dataq.rot_position,
-              (int32_t) dataq.ff, 
-              (int32_t) dataq.pd);
+      printf("%f %f %f %f %f\r\n", 
+              dataq.set_speed, 
+              dataq.fwd_position, 
+              dataq.rot_position,
+               dataq.ff, 
+              dataq.pd);
 }
   
 #endif
