@@ -28,6 +28,7 @@ void InitAll(void)
 {
     InitPrphls();
     InitController(FWD);
+    InitProfiler(0,0,0,0);
     flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
     NSLEEP_Set();

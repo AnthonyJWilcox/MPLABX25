@@ -90,15 +90,13 @@ uint16_t sensor_reference[6], sensor_current[6];
  * So assume 65mm centre ==> DEG90 = pi*D/4 = 51mm = 36414
  */    
  
-const float PulsesPerCell = 128594;
-const float PulsesPerMM = 714; 
-const float DEG90 = 36414; // approx!! define after test.   
+const float PulsesPerMM = 714;   
 // mouse backed up to wall gives 44mm from cell centre
 const float DELTA_T = 0.001 ;  // 1ms delta_t
 
-// maze/mouse  SI units
-const float CELL = 0.18;
-const float MOUSE_OFFSET = 0.044;
+// maze/mouse mm
+const float CELL = 180;
+const float START_OFFSET = 44;
 
 
 struct {
@@ -132,7 +130,7 @@ struct {
 
 // Controller variables
 struct {
-	uint32_t pulse_count;
+	uint32_t position;
     int16_t duty;
 } left,right;
 

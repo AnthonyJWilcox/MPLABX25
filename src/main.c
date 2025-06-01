@@ -66,7 +66,7 @@ int main ( void )
                 tick = false;
                 // move(d2go, dir,acc,maxspeed,endspeed)
                 // dir = FWD,REV,CW,ACW
-                Move(CELL*4 +MOUSE_OFFSET, FWD, 1, 0.6, 0);
+                Move(CELL*4 + START_OFFSET, FWD, 500, 500, 0);
                 write_record();
                 if (prf.done) {
                         InitAll();

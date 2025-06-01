@@ -20,10 +20,7 @@ enum {LEFT,RIGHT};
 enum dirn {FWD,REV,CW,ACW};
 
 extern uint16_t recordsize, memptr, memptrlimit, recordnum;
-extern const float PulsesPerCell;
 extern const float PulsesPerMM;
-extern const float MOUSE_OFFSET; 
-extern const float DEG90;
 extern const float DELTA_T;
 
 // maze/mouse real units
@@ -51,7 +48,7 @@ extern struct {
 
 // Controller variables
 extern struct {
-	int32_t pulse_count;
+	int32_t position;
 	int16_t duty;
 } left,right;
 

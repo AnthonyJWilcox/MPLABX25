@@ -13,7 +13,15 @@
 // A smooth turn is a constant forward speed + a rotation profile
 // The FRcontroller is reset only in a translational move.
 /******************************************************************************/
-
+void InitProfiler(float d2go, float acc, float maxspd, float endspd)
+{
+    prf.d2go = d2go;		
+    prf.max_speed = maxspd*DELTA_T;			
+    prf.target_speed = maxspd * DELTA_T;	
+    prf.end_speed = endspd * DELTA_T ;			
+    prf.set_acc = acc * DELTA_T * DELTA_T;                  
+    prf.done = false;
+}
 /*************************************************`*****************************/
 void Profiler (void)
 {

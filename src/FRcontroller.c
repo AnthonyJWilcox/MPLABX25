@@ -7,6 +7,7 @@
 #include "global.h"
 #include "sensor.h"
 #include "debug.h"
+#include"units.h"
 
 // FWD/ROT controller only - no tracking correction
 // desired positions set by profiler, which initialises the structures fwd, rot
@@ -29,20 +30,17 @@ void InitController (uint8_t dir)
 /*****************************************************************************/
 void FRcontroller ()
 {
-    left.pulse_count = POS2CNT;
-    right.pulse_count = POS1CNT;
    // update past offsets where n = sample number
 	fwd.en1 = fwd.en0;              // error n-1 = error n
 	rot.en1 = rot.en0;              // error n-1 = error n
     steering.en1 = steering.en0;    // error n-1 = error n
-    
 	// calculate mouse position
-    
-    
-	fwd.measured_position = (right.pulse_count + left.pulse_count)/2;
-	rot.measured_position = (right.pulse_count - left.pulse_count)/2;
+    left.position = pulses_to_mm(POS2CNT);
+    right.position = pulses_to_mm(POS1CNT);
+    // combine left and right to give forward/rotation
+	fwd.measured_position = (right.position + left.position)/2;
+	rot.measured_position = (right.position - left.position)/2;
     // set  direction/mode = FWD,REV,CW,ACW
-    
     switch (direction) {
         case FWD: // Steering correction only valid for case FWD
                   // calculate steering correction PD controller
@@ -115,7 +113,7 @@ static float feedforward (float speed )
             ff -= BIAS;
         }
     }
-    acc = (speed - oldspeed) * 1000;
+    acc = (speed - oldspeed) / DELTA_T;
     oldspeed = speed;
     accff = acc*ACC_FF;
     ff += accff;
