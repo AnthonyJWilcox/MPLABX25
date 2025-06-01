@@ -12,7 +12,7 @@ void Move (float d2go, int8_t dir, float acc,
 {
 static uint8_t state=0;
     switch (state) {
-        case 0: // initialise profiler and controller
+        case 0: // initialise profiler and controller for next move
             InitProfiler(d2go,acc,maxspd,endspd);
             InitController(dir);                
             state = 1;              // ....

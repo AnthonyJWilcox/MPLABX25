@@ -8,7 +8,7 @@
 #include "gyro.h"
 #include "init.h"
 // *****************************************************************************
-void InitPrphls (void)
+void InitPeripherals (void)
 {
     float battery;
     battery = read_VBATT();  // read battery and halt if low voltage
@@ -22,16 +22,15 @@ void InitPrphls (void)
     set_PWM_duty_left(0);
     enable_PWM_right();
     enable_PWM_left();
+    NSLEEP_Set();
 }
 // *****************************************************************************
-void InitAll(void)
+void StartUp(void)
 {
-    InitPrphls();
     InitController(FWD);
     InitProfiler(0,0,0,0);
     flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
-    NSLEEP_Set();
     prf.current_speed = 0; // must be initialised to 0 from reset
 }
 // *****************************************************************************

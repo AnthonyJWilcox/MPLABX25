@@ -46,7 +46,7 @@ int main ( void )
 {
     /* Initialise all modules */
     SYS_Initialize ( NULL );
-    InitAll();
+    InitPeripherals();
     LED_LEFT_Clear();
     LED_RIGHT_Set();     
     // upload = LEFT or run = RIGHT
@@ -57,7 +57,7 @@ int main ( void )
     //LEFT LED asks for press of left button to start calibration
     //RIGHT LED indicates calibration done - ready to go 
         calibrate_sensors();
-        POS1CNT=POS2CNT=0;
+        StartUp();  // ready for run
         while ( true )
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */
@@ -69,7 +69,7 @@ int main ( void )
                 Move(CELL*4 + START_OFFSET, FWD, 500, 500, 0);
                 write_record();
                 if (prf.done) {
-                        InitAll();
+                        StartUp();
                         Halt();
                         while(true);
                 }
