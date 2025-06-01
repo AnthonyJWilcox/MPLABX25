@@ -14,12 +14,12 @@ static uint8_t state=0;
     switch (state) {
         case 0: // initialise profiler and controller for next move
             InitProfiler(d2go,acc,maxspd,endspd);
-            InitController(dir);                
+            InitController();                
             state = 1;              // ....
             break;                  // ....
         case 1: /* Call profiler every dt */
                 Profiler();
-                FRcontroller();
+                FRcontroller(dir);
                 if (prf.done)
                     state = 0; // profile complete so reset state
                 break;

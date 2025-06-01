@@ -6,7 +6,7 @@
 #define MAXDUTY 299
 #define MINDUTY 0
 
-void FRcontroller (void);
+void FRcontroller (uint8_t dir);
 void disable_motors (void);
 void enable_pwm_right (void);
 void set_PWM_duty_right (int16_t duty);

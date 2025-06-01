@@ -1,5 +1,5 @@
 /* ************************************************************************** */
-void InitController(uint8_t);
+void InitController(void);
 void InitProfiler(float,float,float,float);
 void InitPeripherals (void);
-void StartUp(void);
+void InitStart(void);

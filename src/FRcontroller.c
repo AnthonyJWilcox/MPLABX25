@@ -17,7 +17,7 @@ static float feedforward (float speed );
 int16_t steering_error (void);
 
 /*****************************************************************************/
-void InitController (uint8_t dir)
+void InitController (void)
 {
     //initialise global variables for controller
     fwd.en1 = fwd.en0 = 0;
@@ -25,10 +25,9 @@ void InitController (uint8_t dir)
     steering.en1 = steering.en0 = 0;
     fwd.ff = 0;
     fwd.pd = 0;
-    direction = dir;
 }
 /*****************************************************************************/
-void FRcontroller ()
+void FRcontroller (uint8_t direction)
 {
    // update past offsets where n = sample number
 	fwd.en1 = fwd.en0;              // error n-1 = error n

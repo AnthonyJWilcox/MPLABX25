@@ -25,9 +25,9 @@ void InitPeripherals (void)
     NSLEEP_Set();
 }
 // *****************************************************************************
-void StartUp(void)
+void InitStart(void)
 {
-    InitController(FWD);
+    InitController();
     InitProfiler(0,0,0,0);
     flash=false;
     POS1CNT = POS2CNT = 0;    // zero position counters
