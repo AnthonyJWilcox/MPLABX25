@@ -82,7 +82,7 @@ void copy_all_sensors_to_ref (void)
 // *****************************************************************************
 void calibrate_sensors (void)
 {
-    flash_rate=0;                       // flash off
+    flash=false;                       // flash off
     CORETIMER_DelayMs(100);             // wait for flash sequence to end
     // MOVE TO 1ST CALIBRATION POSITION = 1 CELL
     LED_LEFT_Set();                     
@@ -146,7 +146,7 @@ float  read_VBATT (void)
     fval = ((fval*(12.2/2.2)*3.3 ) / 4096)+0.35; //0.35 for the Schottkey diode
     if (fval < (LIPO_CELLS * MIN_LIPO_VOLTAGE)) {
         printf("Low Battery: %.2f",fval);
-        Halt(); /// LOW BATTERY
+        Halt(100); /// LOW BATTERY
     }
     return fval;
 }

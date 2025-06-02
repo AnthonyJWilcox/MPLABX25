@@ -60,10 +60,11 @@ void set_PWM_duty_left (int16_t duty)
     }
 }
 // *****************************************************************************
-void Halt (void)
+void Halt (uint8_t rate)
 {
     NSLEEP_Clear(); // turn motor driver off
     flash=true;
+    flash_rate = rate;
 	while(true);
 }
 // *****************************************************************************

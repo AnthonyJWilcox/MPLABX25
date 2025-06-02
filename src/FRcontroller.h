@@ -4,6 +4,7 @@
 // updated for YAMX2 25/08/22
 
 #define MAXDUTY 299
+#define MAXNOMINALDUTY 125  // to prevent overvoltage on the motors
 #define MINDUTY 0
 
 void FRcontroller (uint8_t dir);

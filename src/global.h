@@ -10,6 +10,7 @@
 
 #define LIPO_CELLS 2
 #define MIN_LIPO_VOLTAGE 3.2
+#define NOMINAL_LIPO_VOLTAGE 7.4
 
 extern volatile uint8_t tick, flash;
 extern volatile uint16_t flash_rate;

@@ -17,7 +17,7 @@ void TIMER4_InterruptSvcRoutine(uint32_t status, uintptr_t context)
 static uint8_t i = 0;
     tick = true;
     if (flash) {
-        if (i++ >200) {
+        if (i++ >flash_rate) {
             LED_RIGHT_Toggle();
             LED_LEFT_Toggle();
             i=0;

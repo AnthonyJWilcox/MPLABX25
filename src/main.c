@@ -51,8 +51,10 @@ int main ( void )
     LED_RIGHT_Set();     
     // upload = LEFT or run = RIGHT
     if (wait_for_button() == LEFT) {
-        flash_rate = 100;
+        flash=true;
+        flash_rate = 20;
         upload();
+        Halt(250);
     } else {
     //LEFT LED asks for press of left button to start calibration
     //RIGHT LED indicates calibration done - ready to go 
@@ -70,7 +72,8 @@ int main ( void )
                 write_record();
                 if (prf.done) {
                         InitStart();
-                        Halt();
+                        flash=true;
+                        Halt(50);
                         while(true);
                 }
             }

@@ -6,5 +6,5 @@ void enable_PWM_right (void);
 void set_PWM_duty_right (int16_t duty);
 void enable_PWM_left (void);
 void set_PWM_duty_left (int16_t duty);
-void Halt (void);
+void Halt (uint8_t);
 // *****************************************************************************

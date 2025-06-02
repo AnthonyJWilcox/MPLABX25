@@ -19,7 +19,7 @@
                     uint8_t * buffer,
                     uint8_t size);
    
-#define PROFILE
+#define DUTY
    
 /****************************************************************************/
 // This structure is written to FRAM and
@@ -154,9 +154,9 @@
 // this must match the structure contents
   static void init_record(void)
 {
-    dataq.set_speed = prf.current_speed;
-    dataq.fwd_position = fwd.current_position;
-    dataq.rot_position  = rot.current_position;
+    dataq.set_speed = prf.current_speed * NDELTA_T;
+    dataq.fwd_position = fwd.measured_position;
+    dataq.rot_position  = rot.measured_position;
     dataq.left_duty = left.duty;
     dataq.right_duty = right.duty;
 }
@@ -174,9 +174,9 @@
  * more traditional types .... */
   static void print_record(void)
 {
-      printf("%d %d %d %d %d\r\n", (int32_t)dataq.set_speed, 
-              (int32_t)dataq.fwd_position, 
-              (int32_t)dataq.rot_position,
+      printf("%f %f %f %d %d\r\n", dataq.set_speed, 
+              dataq.fwd_position, 
+              dataq.rot_position,
               dataq.left_duty, dataq.right_duty);
 }
   

@@ -7,7 +7,7 @@
 #include "definitions.h"
 
 volatile uint8_t tick = false, flash = false;
-volatile uint16_t flash_rate = 500;
+volatile uint16_t flash_rate = 100;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
