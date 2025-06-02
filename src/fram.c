@@ -19,7 +19,7 @@
                     uint8_t * buffer,
                     uint8_t size);
    
-#define DUTY
+#define PROFILE
    
 /****************************************************************************/
 // This structure is written to FRAM and
@@ -103,7 +103,7 @@
               dataq.set_speed, 
               dataq.fwd_position, 
               dataq.rot_position,
-               dataq.ff, 
+              dataq.ff, 
               dataq.pd);
 }
   

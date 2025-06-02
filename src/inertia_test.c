@@ -25,7 +25,8 @@ int main ( void )
 uint16_t t;
 /* Initialise all modules */
     SYS_Initialize ( NULL );
-    InitAll();
+    InitPeripherals();
+    InitStart();
     LED_LEFT_Clear();
     LED_RIGHT_Set();     
     // upload = LEFT or run = RIGHT
@@ -39,8 +40,8 @@ uint16_t t;
         CORETIMER_DelayMs(1000);
         t = 0;
         POS2CNT = 0;
-        set_PWM_duty_left (75);
-        set_PWM_duty_right(75);
+        set_PWM_duty_left (20*PR2/100);
+        set_PWM_duty_right(20*PR2/100);
         do 
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */
@@ -50,9 +51,9 @@ uint16_t t;
                 t++;
                 write_record();
             }
-        } while (t<2000);
-        InitAll();
-        Halt();
+        } while (t<3000);
+        InitStart();
+        Halt(50);
     }
     /* Execution should not come here during normal operation */
     return ( EXIT_FAILURE );

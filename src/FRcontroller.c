@@ -109,10 +109,10 @@ static float feedforward (float speed )
     float ff,acc,accff;
     ff= (speed*SPEED_FF);
     if (speed >0){
-        ff += BIAS;
+        ff += BIAS*PR2/100;   // convert from %age to PR2 value 
     } else {
         if (speed <0) {
-            ff -= BIAS;
+            ff -= BIAS*PR2/100;  // convert from %age to PR2 value
         }
     }
     acc = (speed - oldspeed) * NDELTA_T;

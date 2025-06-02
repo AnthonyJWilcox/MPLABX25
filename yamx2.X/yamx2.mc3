@@ -10204,7 +10204,7 @@
       &lt;/Long&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;299&quot;/&gt;
+      &lt;Dynamic dnOrder=&quot;0&quot; id=&quot;tmr2&quot; value=&quot;2399&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -10292,7 +10292,7 @@
       &lt;/Float&gt;
     &lt;/Attributes&gt;
     &lt;Values dnOrder=&quot;1&quot;&gt;
-      &lt;User dnOrder=&quot;0&quot; value=&quot;5.0&quot;/&gt;
+      &lt;User dnOrder=&quot;0&quot; value=&quot;40.0&quot;/&gt;
     &lt;/Values&gt;
   &lt;/tmr2&gt;
 &lt;/tmr2&gt;
@@ -11181,7 +11181,7 @@
    <generatedFileHashHistoryMap class="java.util.TreeMap">
       <entry>
          <file>..\src\config\default\definitions.h</file>
-         <hash>9806644665cd7ffad3563ec1d5541b4bb1c636d17817877ea4b7de94c4f1f7bf</hash>
+         <hash>75dd00d97abc1750846cd3272f74932938e07c57f38350746f6d1f5b0643fe55</hash>
       </entry>
       <entry>
          <file>..\src\config\default\device.h</file>
@@ -11193,7 +11193,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\initialization.c</file>
-         <hash>c954ec1fdc94557a1c63eeeac72d03e7ccd7628885fe910d2ba54694f98b83db</hash>
+         <hash>f6e243b139823a1968e39792b23b90ca50f5de2b29a2978f21e953715e11e17f</hash>
       </entry>
       <entry>
          <file>..\src\config\default\interrupts.c</file>
@@ -11341,7 +11341,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.c</file>
-         <hash>5a279ab3b6682141c5e479530c720c2240faf72e92a96cbadffc322ee974863d</hash>
+         <hash>345d58bf02ae12227c81840748cb682ada0db999df1652991cd06fe02158a8c9</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\tmr\plib_tmr2.h</file>

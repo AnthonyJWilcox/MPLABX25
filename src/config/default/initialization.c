@@ -219,15 +219,15 @@ void SYS_Initialize ( void* data )
     CORETIMER_Initialize();
     QEI1_Initialize();
 
-    I2C2_Initialize();
-
     ADCHS_Initialize();
 
-    TMR4_Initialize();
+    I2C2_Initialize();
 
 	UART1_Initialize();
 
     QEI2_Initialize();
+
+    TMR4_Initialize();
 
     TMR2_Initialize();
 
