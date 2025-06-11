@@ -11,7 +11,7 @@ volatile uint16_t flash_rate = 100;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
-#define FBFF
+#define FB
 
 #ifdef FBSTFF
     const float KPFWD = .5;	// proportional constant for forward controller
@@ -51,16 +51,16 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float ACC_FF = 0;
 #endif
 #ifdef FBFF
-    const float KPFWD = 750;	// proportional constant for forward controller
-    const float KDFWD = 2;	// Derivative constant for forward controller
-    const float KPROT = 750;	// proportional constant for rotational controller
+    const float KPFWD = 100;	// proportional constant for forward controller
+    const float KDFWD = 0.2;	// Derivative constant for forward controller
+    const float KPROT = 350;	// proportional constant for rotational controller
     const float KDROT = 2;	// Derivative constant for rotational controller
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float BIAS = 7;  // %DUTY
-    const float SPEED_FF = 210;
-    const float ACC_FF = 140;
+    const float BIAS = 5;  // %DUTY
+    const float SPEED_FF = 80;
+    const float ACC_FF = 110;
 #endif
 
 #ifdef FF
@@ -73,8 +73,8 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
     const float BIAS = 5;    // percentage duty - converted in feedforward())
-    const float SPEED_FF = 210; // 
-    const float ACC_FF = 140; // 
+    const float SPEED_FF = 80;//210; // 
+    const float ACC_FF = 110;//140; // 
     ;    
 #endif
     
@@ -110,7 +110,7 @@ struct {
 
 struct {
     float target_speed, max_speed, end_speed;
-    float current_speed,required_dec,set_acc;
+    float current_speed,calculated_dec,set_acc;
     float desired_position;
     float  d2go;
     int8_t done;

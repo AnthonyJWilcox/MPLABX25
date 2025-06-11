@@ -30,9 +30,7 @@ void InitController (void)
 void FRcontroller (uint8_t direction)
 {
     float comp;
-   // battery compensation
-    comp = NOMINAL_LIPO_VOLTAGE / read_VBATT(); // battery voltage compensation
-   // update past offsets where n = sample number
+      // update past offsets where n = sample number
 	fwd.en1 = fwd.en0;              // error n-1 = error n
 	rot.en1 = rot.en0;              // error n-1 = error n
     steering.en1 = steering.en0;    // error n-1 = error n
@@ -83,7 +81,9 @@ void FRcontroller (uint8_t direction)
  
 	// calculate the new duty - this is a signed value
     // the discrete form requires the error to be added to the previous duty
-	left.duty = (uint16_t) ((fwd.correction - rot.correction ) * comp);
+	// battery compensation
+    comp  = NOMINAL_LIPO_VOLTAGE / read_VBATT(); //battery voltage compensation    
+    left.duty = (uint16_t) ((fwd.correction - rot.correction ) * comp);
 	right.duty = (uint16_t) ((fwd.correction + rot.correction) * comp);
     left.duty = range_limit(left.duty, MAXNOMINALDUTY);
     right.duty = range_limit(right.duty, MAXNOMINALDUTY);

@@ -4,13 +4,9 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/D:/MPLABX25/src/main.c</file>
-            <file>file:/D:/MPLABX25/src/FRcontroller.h</file>
-            <file>file:/D:/MPLABX25/src/init.c</file>
-            <file>file:/D:/MPLABX25/src/fram.c</file>
-            <file>file:/D:/MPLABX25/src/sensor.c</file>
-            <file>file:/D:/MPLABX25/src/moves.c</file>
-            <file>file:/D:/MPLABX25/src/button.c</file>
+            <file>file:/D:/MPLABX25/src/profiler.c</file>
             <file>file:/D:/MPLABX25/src/global.c</file>
+            <file>file:/D:/MPLABX25/src/FRcontroller.c</file>
         </group>
     </open-files>
 </project-private>

@@ -40,8 +40,8 @@ uint16_t t;
         CORETIMER_DelayMs(1000);
         t = 0;
         POS2CNT = 0;
-        set_PWM_duty_left (20*PR2/100);
-        set_PWM_duty_right(20*PR2/100);
+        set_PWM_duty_left (16*PR2/100);
+        set_PWM_duty_right(16*PR2/100);
         do 
         {
             /* Maintain state machines of all polled MPLAB Harmony modules. */
@@ -51,7 +51,7 @@ uint16_t t;
                 t++;
                 write_record();
             }
-        } while (t<3000);
+        } while (t<5000);
         InitStart();
         Halt(50);
     }

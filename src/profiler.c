@@ -1,6 +1,6 @@
 /******************************************************************************/
-/* Translation Profiler                                            */
-/* Created on 24th April 2022   modified 27/4/2025                                              */
+/* Translation Profiler                                                       */
+/* Created on 24th April 2022   modified 27/4/2025                            */
 /******************************************************************************/
 #include "definitions.h"
 #include "global.h"
@@ -22,21 +22,23 @@ void InitProfiler(float d2go, float acc, float maxspd, float endspd)
     prf.end_speed = endspd * DELTA_T ;			
     prf.set_acc = acc * DELTA_T * DELTA_T;                  
     prf.done = false;
+    prf.current_speed = prf.end_speed;
 }
-/*************************************************`*****************************/
+/*************************************************`****************************/
 void Profiler (void)
 {
 	static int8_t state = 0;
 	enum {ACC,DEC};
 	if (prf.d2go > 0) {
 		// calculate required deceleration to endpoint
-		prf.required_dec = (prf.current_speed * prf.current_speed -
+		prf.calculated_dec = (prf.current_speed * prf.current_speed -
 		prf.end_speed*prf.end_speed)/(2*prf.d2go);
 		// start in state ACC
+
 		switch (state) {
 			case ACC: 			
-				if (prf.required_dec > prf.set_acc) {
-                        prf.target_speed = prf.end_speed; //target=endpoint
+				if (prf.calculated_dec > prf.set_acc) {
+                        prf.target_speed = prf.end_speed; //target=endspeed
                         state = DEC;
 				} else {
 					if (prf.current_speed < prf.target_speed){
@@ -45,17 +47,18 @@ void Profiler (void)
 				}
 			break;			
 			case DEC:
- 				if (prf.required_dec < prf.set_acc) {
-					prf.target_speed = prf.max_speed; // target=endpoint
+ 				if (prf.calculated_dec < prf.set_acc) {
+					prf.target_speed = prf.max_speed; // target=maxspeed
 					state = ACC;
 				} else {
                     if (prf.current_speed > prf.target_speed) {
-                        prf.current_speed -= prf.required_dec;
+                        prf.current_speed -= prf.calculated_dec;
                     }
+                    
 				}
 			break;
 		}
-                //new speed now known
+        //new speed now known
         if (prf.d2go > prf.current_speed){
             prf.d2go -= prf.current_speed;
             prf.desired_position += prf.current_speed;
@@ -64,7 +67,7 @@ void Profiler (void)
             prf.d2go = 0;
             prf.current_speed = prf.end_speed; // for next profile call
             prf.done = true;
-            state = ACC;
+            //  state = ACC;
         }
 	}		
 }

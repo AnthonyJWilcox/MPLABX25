@@ -19,7 +19,8 @@
                     uint8_t * buffer,
                     uint8_t size);
    
-#define PROFILE
+#define SPEEDTEST
+  
    
 /****************************************************************************/
 // This structure is written to FRAM and

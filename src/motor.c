@@ -1,4 +1,4 @@
-// Motors.c
+ // Motors.c
 #include "definitions.h"
 #include "global.h"
 #include "motor.h"
@@ -26,6 +26,7 @@ void enable_PWM_right (void)
 // duty is in range -299 to +299
 void set_PWM_duty_right (int16_t duty)
 {
+    // using fast decay mode: PWM on one, 0v on the other
     if (duty <= 0)    // duty negative i.e. reverse
     {
         duty = -duty;
@@ -47,6 +48,7 @@ void enable_PWM_left (void)
 // *****************************************************************************
 void set_PWM_duty_left (int16_t duty)
 {
+    // using fast decay mode: PWM on one, 0v on the other
     if (duty <= 0) 
     {
         duty = -duty; 

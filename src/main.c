@@ -1,4 +1,4 @@
-/*******************************************************************************
+ /*******************************************************************************
   Main Source File
 
   Company:
@@ -68,7 +68,7 @@ int main ( void )
                 tick = false;
                 // move(d2go, dir,acc,maxspeed,endspeed)
                 // dir = FWD,REV,CW,ACW
-                Move(CELL*15 + START_OFFSET, FWD, 4000, 3000, 0);
+                Move(CELL*4 + START_OFFSET, FWD, 2000, 500, 0);
                 write_record();
                 if (prf.done) {
                         InitStart();
