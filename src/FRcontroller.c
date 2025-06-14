@@ -115,7 +115,7 @@ static float feedforward (float speed )
             ff -= BIAS;
         }
     }
-    acc = (speed - oldspeed) * 1000;
+    acc = (speed - oldspeed) * NDELTA_T;
     oldspeed = speed;
     accff = acc*ACC_FF;
     ff += accff;

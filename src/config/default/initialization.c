@@ -217,17 +217,17 @@ void SYS_Initialize ( void* data )
     OCMP3_Initialize();
 
     CORETIMER_Initialize();
-    QEI1_Initialize();
-
     I2C2_Initialize();
 
     ADCHS_Initialize();
 
+    QEI1_Initialize();
+
+    QEI2_Initialize();
+
     TMR4_Initialize();
 
 	UART1_Initialize();
-
-    QEI2_Initialize();
 
     TMR2_Initialize();
 

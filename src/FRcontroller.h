@@ -3,7 +3,7 @@
 /******************************************************************************/
 // updated for YAMX2 25/08/22
 
-#define MAXDUTY 299
+#define MAXDUTY PR2
 #define MINDUTY 0
 
 void FRcontroller (void);

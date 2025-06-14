@@ -35,7 +35,7 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 5; // proportional constant for tracking controller
     const float KDSTEER = .05; // Derivative constant for tracking controller
     const float MAXSTEER = 1000; // max steering correction
-    const float BIAS = 60;
+    const float BIAS = 7 * PR2 /100;   // bias in %Duty
     const float SPEED_FF = 0;
     const float ACC_FF = 0;    
 #endif
@@ -95,6 +95,7 @@ const float PulsesPerMM = 714;
 const float DEG90 = 36414; // approx!! define after test.   
 // mouse backed up to wall gives 44mm from cell centre
 const float DELTA_T = 0.001 ;  // 1ms delta_t
+const float NDELTA_T = 1000;   // inverse of above
 
 // maze/mouse  SI units
 const float CELL = 0.18;

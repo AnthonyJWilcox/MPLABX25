@@ -25,6 +25,7 @@ extern const float PulsesPerMM;
 extern const float MOUSE_OFFSET; 
 extern const float DEG90;
 extern const float DELTA_T;
+extern const float NDELTA_T;
 
 // maze/mouse real units
 extern const float CELL;
