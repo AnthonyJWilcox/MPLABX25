@@ -19,7 +19,7 @@
                     uint8_t * buffer,
                     uint8_t size);
    
-#define SPEEDTEST
+#define PROFILE
   
    
 /****************************************************************************/

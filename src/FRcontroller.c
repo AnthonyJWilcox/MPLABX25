@@ -85,8 +85,8 @@ void FRcontroller (uint8_t direction)
     comp  = NOMINAL_LIPO_VOLTAGE / read_VBATT(); //battery voltage compensation    
     left.duty = (uint16_t) ((fwd.correction - rot.correction ) * comp);
 	right.duty = (uint16_t) ((fwd.correction + rot.correction) * comp);
-    left.duty = range_limit(left.duty, MAXNOMINALDUTY);
-    right.duty = range_limit(right.duty, MAXNOMINALDUTY);
+    left.duty = range_limit(left.duty, MAXDUTY);
+    right.duty = range_limit(right.duty, MAXDUTY);
     set_PWM_duty_left(left.duty);
     set_PWM_duty_right(right.duty);
 }

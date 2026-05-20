@@ -11,7 +11,7 @@ volatile uint16_t flash_rate = 100;
 uint16_t sensor_reference[6], sensor_current[6];
 
 // FB = Feedback, FF = Feedforward, ST = Steering
-#define FB
+#define FF
 
 #ifdef FBSTFF
     const float KPFWD = .5;	// proportional constant for forward controller
@@ -72,10 +72,9 @@ uint16_t sensor_reference[6], sensor_current[6];
     const float KPSTEER = 0; // proportional constant for tracking controller
     const float KDSTEER = 0; // Derivative constant for tracking controller
     const float MAXSTEER = 100; // max steering correction
-    const float BIAS = 5;    // percentage duty - converted in feedforward())
-    const float SPEED_FF = 80;//210; // 
-    const float ACC_FF = 110;//140; // 
-    ;    
+    const float BIAS = 7;    // percentage duty - converted in feedforward())
+    const float SPEED_FF = 100; // 
+    const float ACC_FF = 100; //   
 #endif
     
 /* maze and mouse constants
